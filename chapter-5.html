@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大数定律与中心极限定理 · 概率论与数理统计零基础精讲</title>
+<meta name="description" content="大数定律与中心极限定理：大量重复之后：频率趋于概率，和趋于正态。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:title" content="大数定律与中心极限定理 · 概率论与数理统计零基础精讲">
+<meta property="og:description" content="大数定律与中心极限定理：大量重复之后：频率趋于概率，和趋于正态。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="chapter-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link active " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero">
+  <div class="eyebrow">CHAPTER 05 · 原讲义 P51–P56</div>
+  <h1>大数定律与中心极限定理</h1>
+  <p class="chapter-sub">大量重复之后：频率趋于概率，和趋于正态</p>
+  <p class="lead">前四章研究“已知分布，算概率”。这一章回答一个更深的问题：当试验次数趋于无穷，什么会稳定下来？平均值稳定在期望附近（大数定律），和的分布稳定成正态（中心极限定理）。</p>
+  <div class="goal-grid">
+    <div><span>学完你会</span><p>读懂“依概率收敛”的概率语言</p></div>
+    <div><span>学完你会</span><p>区分三个大数定律的条件</p></div>
+    <div><span>学完你会</span><p>用中心极限定理标准化并查表</p></div>
+    <div><span>学完你会</span><p>给二项分布做正态近似和连续性修正</p></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2>本章考点地图</h2>
+  <div class="map-list">
+    <div class="map-row"><span class="stars">★★★</span><strong>中心极限定理标准化计算</strong><span>必考一道，方差与标准差别漏</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>二项分布的正态近似</strong><span>\(np\) 与 \(np(1-p)\)；会连续性修正</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>三个大数定律的条件</strong><span>切比雪夫、伯努利、辛钦</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>依概率收敛</strong><span>会读 \(\forall\varepsilon>0\) 的语言</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>由概率反求样本量</strong><span>反向查表，把 \(n\) 解出来</span></div>
+  </div>
+</section>
+
+<section class="content-card scaffold-card">
+  <span class="card-kicker">零基础先修 · 一句话抓住这一章</span>
+  <h2>“平均会稳，和会正态”</h2>
+  <p>大量重复后，样本平均值会在总体期望附近波动，波动范围约是 \(\sigma/\sqrt n\)；而 \(n\) 个独立同分布随机变量的和，经过标准化后近似服从标准正态。这就是为什么正态分布在统计里到处出现。</p>
+</section>
+
+<section class="lesson-section" id="s5-1">
+  <div class="section-head"><span class="section-no">5.1</span><h2>依概率收敛：不是“每次都相等”</h2></div>
+  <p>若对任意 \(\varepsilon>0\)，有</p>
+  \[
+  \lim_{n\to\infty}P(|X_n-X|\ge\varepsilon)=0
+  \quad\text{或}\quad
+  \lim_{n\to\infty}P(|X_n-X|&lt;\varepsilon)=1,
+  \]
+  <p>则称 \(X_n\) 依概率收敛于 \(X\)，记作 \(X_n\xrightarrow{P}X\)。读法：“\(n\) 很大时，\(X_n\) 与 \(X\) 的偏差超过任意给定精度的概率趋于 0。”它不保证每一次都接近，只保证“大量重复下几乎总是接近”。</p>
+  <p>常用结论：样本均值 \(\bar X\xrightarrow{P}\mu\)，频率 \(\frac{S_n}{n}\xrightarrow{P}p\)。这就是“用样本均值估计期望、用频率估计概率”的理论依据。</p>
+</section>
+
+<section class="lesson-section" id="s5-2">
+  <div class="section-head"><span class="section-no">5.2</span><h2>三个大数定律：条件别张冠李戴</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>名称</th><th>条件</th><th>结论</th></tr></thead><tbody>
+    <tr><td>切比雪夫大数定律</td><td>\(X_1,X_2,\ldots\) 相互独立，方差一致有界：存在 \(C\) 使 \(D(X_i)\le C\)</td><td>\(\frac1n\sum_iX_i\xrightarrow{P}\frac1n\sum_iE(X_i)\)</td></tr>
+    <tr><td>伯努利大数定律</td><td>\(n\) 重独立重复试验，每次成功概率为 \(p\)</td><td>频率 \(\frac{S_n}{n}\xrightarrow{P}p\)</td></tr>
+    <tr><td>辛钦大数定律</td><td>\(X_1,X_2,\ldots\) 独立同分布，且 \(E(X_i)=\mu\) 存在</td><td>\(\frac1n\sum_iX_i\xrightarrow{P}\mu\)</td></tr>
+  </tbody></table></div>
+  <p><strong>一句话区分：</strong>切比雪夫不要求同分布，但要方差有界；辛钦要求同分布，但只要求期望存在（方差可以不存在）；伯努利是辛钦的特例（0–1 分布），把“平均值”翻译成“频率”。</p>
+  <div class="callout tip"><strong>定量版：切比雪夫不等式。</strong><p>若 \(X_1,\ldots,X_n\) 独立同分布，\(E(X_i)=\mu,D(X_i)=\sigma^2\)，则</p>
+    \[
+    P(|\bar X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}.
+    \]
+    <p>它给的是保守上界；题目说“用切比雪夫估计”时，不要自行改用中心极限定理。</p></div>
+</section>
+
+<section class="lesson-section" id="s5-3">
+  <div class="section-head"><span class="section-no">5.3</span><h2>中心极限定理：标准化后查正态表</h2></div>
+  <div class="callout key"><strong>列维–林德伯格中心极限定理</strong><p>设 \(X_1,X_2,\ldots\) 独立同分布，\(E(X_i)=\mu,\ D(X_i)=\sigma^2\in(0,+\infty)\)。则对任意实数 \(x\)，</p>
+    \[
+    \lim_{n\to\infty}P\!\left(\frac{\sum_{i=1}^nX_i-n\mu}{\sqrt n\,\sigma}\le x\right)=\Phi(x).
+    \]
+    <p>实用形式：\(n\) 较大时，\(\sum_iX_i\approx N(n\mu,n\sigma^2)\)，\(\bar X\approx N(\mu,\sigma^2/n)\)。注意只是近似，不是精确等式；若每个 \(X_i\) 本身正态，才是精确成立。</p></div>
+  <p><strong>棣莫弗–拉普拉斯定理：</strong>若 \(X\sim B(n,p)\)，\(n\) 较大时</p>
+  \[
+  \frac{X-np}{\sqrt{np(1-p)}}\approx N(0,1).
+  \]
+  <p>经验条件：\(np\) 与 \(n(1-p)\) 都不太小（一般至少 5 或 10，以教材为准）。</p>
+  <div class="callout tip"><strong>连续性修正</strong><p>离散整数用连续正态近似时，把边界向外扩 0.5：\(P(X\le k)\approx P(X\le k+0.5)\)；\(P(X\ge k)\approx P(X\ge k-0.5)\)；\(P(a\le X\le b)\approx P(a-0.5&lt;X&lt;b+0.5)\)。若题目未要求，可不用，但要知道方向。</p></div>
+</section>
+
+<section class="content-card examples-card">
+  <span class="card-kicker">典型例题 · 先自己做，再看步骤</span>
+  <h2>例题精讲</h2>
+  <details class="example"><summary><span>例 5-1 用切比雪夫定样本量</span><span class="tag">大数定律的定量版</span></summary>
+    <div class="example-body"><p class="prompt">掷一枚均匀硬币 \(n\) 次，用频率估计正面概率。问 \(n\) 至少为多少，才能以不低于 0.9 的概率保证频率与 \(0.5\) 的偏差小于 \(0.05\)？</p>
+    <p class="hint"><strong>先想：</strong>设 \(X_i\) 为第 \(i\) 次是否正面，频率 \(f_n=\frac1n\sum X_i\)。\(D(f_n)=\frac{0.25}{n}\)。</p>
+    <ol><li>由切比雪夫不等式：\(P(|f_n-0.5|\ge0.05)\le\frac{0.25}{n\times0.05^2}=\frac{100}{n}\)。</li><li>要求保证概率至少 0.9，即上界至多 0.1：\(\frac{100}{n}\le0.1\)，所以 \(n\ge1000\)。</li><li>若改用中心极限定理，约需 \(n\ge271\) 次；切比雪夫的界保守得多。</li></ol>
+    <p class="answer"><strong>答案：</strong>至少 \(1000\) 次（切比雪夫估计）。</p></div>
+  </details>
+  <details class="example"><summary><span>例 5-2 独立同分布求平均值的概率</span><span class="tag">中心极限定理</span></summary>
+    <div class="example-body"><p class="prompt">某型号灯泡寿命服从均值为 1000 小时、标准差为 100 小时的分布（分布形式未知）。随机取 100 只，求这 100 只的平均寿命落在 980 到 1020 小时之间的概率（近似值）。</p>
+    <p class="hint"><strong>先想：</strong>平均寿命 \(\bar X\) 的标准差是 \(\frac{100}{\sqrt{100}}=10\)，不是 100 或 1。</p>
+    <ol><li>由中心极限定理，\(\bar X\approx N(1000,10^2)\)。</li><li>标准化：\(P(980&lt;\bar X&lt;1020)=P\left(\frac{980-1000}{10}&lt;Z&lt;\frac{1020-1000}{10}\right)=P(-2&lt;Z&lt;2)\)。</li><li>\(P(-2&lt;Z&lt;2)=2\Phi(2)-1\approx0.9545\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>约 \(0.9545\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 5-3 二项分布的正态近似与修正</span><span class="tag">连续性修正</span></summary>
+    <div class="example-body"><p class="prompt">某厂产品次品率 0.05，任取 400 件。设次品数为 \(X\)。（1）用正态近似求 \(P(X\le30)\)；（2）求 \(P(15\le X\le25)\)。</p>
+    <p class="hint"><strong>先想：</strong>\(X\sim B(400,0.05)\)，\(E(X)=20\)，\(D(X)=400\times0.05\times0.95=19\)，标准差 \(\sqrt{19}\)。</p>
+    <ol><li>不作修正：\(P(X\le30)\approx P\left(Z\le\frac{30-20}{\sqrt{19}}\right)\approx\Phi(2.294)\approx0.9891\)。</li><li>作连续性修正：\(P(X\le30)\approx P\left(Z\le\frac{30.5-20}{\sqrt{19}}\right)\approx\Phi(2.409)\approx0.9920\)。</li><li>（2）修正：\(P(15\le X\le25)\approx P\left(\frac{14.5-20}{\sqrt{19}}&lt;Z&lt;\frac{25.5-20}{\sqrt{19}}\right)\approx2\Phi(1.262)-1\approx0.7930\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）约 0.9891，修正后约 0.9920；（2）约 0.7930（作修正）。</p></div>
+  </details>
+  <details class="example"><summary><span>例 5-4 由概率反求样本量</span><span class="tag">反向查表</span></summary>
+    <div class="example-body"><p class="prompt">某保险公司承保 \(n\) 个相互独立的同类保单，每份保单一年内索赔的概率为 0.02。要使“索赔份数不超过 \(0.03n\)”的概率不小于 0.95，问 \(n\) 至少多大（用正态近似，不作连续性修正）？</p>
+    <p class="hint"><strong>先想：</strong>索赔份数 \(X\sim B(n,0.02)\)，\(E(X)=0.02n\)，\(D(X)=n\times0.02\times0.98=0.0196n\)，标准差 \(=0.14\sqrt n\)。</p>
+    <ol><li>需要 \(P(X\le0.03n)\approx P\left(Z\le\frac{0.03n-0.02n}{0.14\sqrt n}\right)=P\left(Z\le\frac{\sqrt n}{14}\right)\ge0.95\)。</li><li>查表 \(z_{0.05}=1.645\)，所以 \(\frac{\sqrt n}{14}\ge1.645\)。</li><li>\(\sqrt n\ge23.03\)，\(n\ge530.3\)，向上取整。</li></ol>
+    <p class="answer"><strong>答案：</strong>至少约 \(531\) 份。</p></div>
+  </details>
+</section>
+
+<section class="content-card pitfalls-card">
+  <span class="card-kicker">易错诊所</span>
+  <h2>本章易错点</h2>
+  <div class="pitfall"><h3>1. 把“依概率收敛”当成“一定收敛”</h3><p><span class="wrong">错：</span>认为 \(X_n\xrightarrow{P}X\) 意味着 \(n\) 足够大时 \(X_n\) 一定等于 \(X\)。</p><p><span class="why">为什么错：</span>依概率收敛只保证“偏差超过 \(\varepsilon\) 的概率趋于 0”，个别样本仍可能偏离很远。</p><p><span class="right">正确做法：</span>答题用定义语言：对任意 \(\varepsilon>0\)，\(P(|X_n-X|\ge\varepsilon)\to0\)。</p></div>
+  <div class="pitfall"><h3>2. 大数定律的条件张冠李戴</h3><p><span class="wrong">错：</span>对独立同分布但方差不存在、期望存在的序列套切比雪夫大数定律。</p><p><span class="why">为什么错：</span>切比雪夫要求方差有界；辛钦只要求独立同分布且期望存在。</p><p><span class="right">正确做法：</span>先看题目给的是“方差有界”还是“同分布+期望存在”。</p></div>
+  <div class="pitfall"><h3>3. 中心极限定理的标准差漏掉根号</h3><p><span class="wrong">错：</span>100 个样本，单样本标准差为 100，写 \(\bar X\) 的标准差为 100 或 100/100。</p><p><span class="why">为什么错：</span>和的方差是 \(n\sigma^2\)，平均值的方差是 \(\sigma^2/n\)，所以标准差是 \(\sigma/\sqrt n\)。</p><p><span class="right">正确做法：</span>三步走：和的方差 \(n\sigma^2\) → 平均的方差 \(\sigma^2/n\) → 标准差 \(\sigma/\sqrt n\)。</p></div>
+  <div class="pitfall"><h3>4. 把中心极限定理当精确等式</h3><p><span class="wrong">错：</span>写 \(\sum X_i\sim N(n\mu,n\sigma^2)\)，用等号。</p><p><span class="why">为什么错：</span>中心极限定理是极限，\(n\) 有限时只是近似；只有每个 \(X_i\) 本来正态时才是精确。</p><p><span class="right">正确做法：</span>用“近似服从”，且写清独立同分布、方差有限。它不要求每个 \(X_i\) 正态。</p></div>
+  <div class="pitfall"><h3>5. 连续性修正方向搞反</h3><p><span class="wrong">错：</span>求 \(P(X\le30)\) 时用 \(29.5\) 去标准化。</p><p><span class="why">为什么错：</span>整数 30 对应连续区间 \([29.5,30.5]\)，“≤30”应包含到 30.5。</p><p><span class="right">正确做法：</span>“≤ 加 0.5，≥ 减 0.5，区间两端各自外扩 0.5”。</p></div>
+</section>
+
+<section class="content-card formula-card">
+  <span class="card-kicker">公式速记</span>
+  <h2>本章必背公式</h2>
+  <div class="formula-list">
+    <div><span>依概率收敛</span>\[\forall\varepsilon>0,\quad P(|X_n-X|\ge\varepsilon)\to0\]</div>
+    <div><span>切比雪夫大数定律</span>\[X_i\text{ 独立},\ D(X_i)\le C\Rightarrow \bar X\xrightarrow{P}\frac1n\sum E(X_i)\]</div>
+    <div><span>辛钦大数定律</span>\[X_i\text{ i.i.d.},\ E(X_i)=\mu\Rightarrow \bar X\xrightarrow{P}\mu\]</div>
+    <div><span>中心极限定理</span>\[\frac{\sum_{i=1}^nX_i-n\mu}{\sqrt n\,\sigma}\xrightarrow{d}N(0,1)\]</div>
+    <div><span>二项正态近似</span>\[\frac{X-np}{\sqrt{np(1-p)}}\approx N(0,1)\]</div>
+    <div><span>平均值标准差</span>\[\sigma_{\bar X}=\frac{\sigma}{\sqrt n}\]</div>
+    <div><span>连续性修正</span>\[P(X\le k)\approx P(X\le k+0.5)\]</div>
+  </div>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">30 秒自测</span>
+  <h2>本章小测</h2>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">1. 若 \(X_1,\ldots,X_n\) 独立同分布，\(E(X_i)=\mu,D(X_i)=\sigma^2\)，则 \(\bar X\) 的标准差是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(\sigma\)</button><button data-choice="B">B. \(\sigma/n\)</button><button data-choice="C">C. \(\sigma/\sqrt n\)</button><button data-choice="D">D. \(n\sigma\)</button></div>
+    <p class="quiz-feedback" hidden>\(\bar X\) 的方差是 \(\sigma^2/n\)，开方得标准差 \(\sigma/\sqrt n\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">2. 用正态近似 \(B(400,0.05)\) 计算 \(P(X\le30)\)，连续性修正后的标准化分子是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(30-20\)</button><button data-choice="B">B. \(30.5-20\)</button><button data-choice="C">C. \(29.5-20\)</button><button data-choice="D">D. \(30.5-19\)</button></div>
+    <p class="quiz-feedback" hidden>“≤30”对应连续区间的上界 30.5，均值 \(np=20\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="D">
+    <p class="quiz-q">3. 下列哪个条件最符合辛钦大数定律？</p>
+    <div class="quiz-options"><button data-choice="A">A. 相互独立，方差一致有界</button><button data-choice="B">B. 独立，但不同分布</button><button data-choice="C">C. 同分布但不必独立</button><button data-choice="D">D. 独立同分布，且期望存在</button></div>
+    <p class="quiz-feedback" hidden>辛钦大数定律：独立同分布，且 \(E(X_i)=\mu\) 存在。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="A">
+    <p class="quiz-q">4. 中心极限定理的结论“标准化后近似标准正态”，通常不要求？</p>
+    <div class="quiz-options"><button data-choice="A">A. 每个 \(X_i\) 都服从正态分布</button><button data-choice="B">B. \(X_i\) 独立同分布</button><button data-choice="C">C. 期望存在</button><button data-choice="D">D. 方差存在且有限</button></div>
+    <p class="quiz-feedback" hidden>中心极限定理的强大之处正在于不要求每个个体都正态，只要求独立同分布、期望和方差存在。</p>
+  </div>
+</section>
+<div class="chapter-finish"><button class="btn primary" type="button" data-complete-chapter="5" aria-pressed="false">标记本章已学完</button><span class="finish-hint">学完一遍后再点，进度只保存在当前浏览器。</span></div>
+<nav class="chapter-nav" aria-label="章节导航"><a class="prev" href="chapter-4.html"><small>← 上一章</small><strong>随机变量的数字特征</strong></a><a class="next" href="chapter-6.html"><small>下一章 →</small><strong>样本及抽样分布</strong></a></nav>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="active" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>多维随机变量及其分布 · 概率论与数理统计零基础精讲</title>
+<meta name="description" content="多维随机变量及其分布：两个量一起变：联合、边缘、条件、独立。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:title" content="多维随机变量及其分布 · 概率论与数理统计零基础精讲">
+<meta property="og:description" content="多维随机变量及其分布：两个量一起变：联合、边缘、条件、独立。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="chapter-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link active " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero">
+  <div class="eyebrow">CHAPTER 03 · 原讲义 P30–P41</div>
+  <h1>多维随机变量及其分布</h1>
+  <p class="chapter-sub">两个量一起变：联合、边缘、条件、独立</p>
+  <p class="lead">一维随机变量是一条数轴上的“重量分布”；二维则是平面上的“重量分布”。这一章不要当新知识学，要当一维的二维版本学：边缘＝把另一个变量“积分掉”，条件＝“切片后重新归一化”。</p>
+  <div class="goal-grid">
+    <div><span>学完你会</span><p>从联合分布表求边缘分布、条件分布</p></div>
+    <div><span>学完你会</span><p>在三角形区域上正确写积分上下限</p></div>
+    <div><span>学完你会</span><p>用乘积式或“矩形+可分离”判断独立</p></div>
+    <div><span>学完你会</span><p>用卷积求和的分布，分清最大值与最小值</p></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2>本章考点地图</h2>
+  <div class="map-list">
+    <div class="map-row"><span class="stars">★★★</span><strong>联合分布表 → 边缘、条件</strong><span>行和给 \(X\)，列和给 \(Y\)</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>联合密度、边缘密度</strong><span>积分限是命门；先画区域</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>独立性判定</strong><span>所有格/处处成立；一个反例即可否定</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>卷积 \(Z=X+Y\)</strong><span>先画图定限，再分段积分</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>最大值、最小值分布</strong><span>最大对应乘积，最小用补集</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>二维均匀、二维正态</strong><span>面积比；二维正态中独立 ⇔ 不相关</span></div>
+  </div>
+</section>
+
+<section class="content-card scaffold-card">
+  <span class="card-kicker">零基础先修 · 把“联合”想成一张表或一块区域</span>
+  <h2>联合分布就是“同时看两个变量”</h2>
+  <p>把 \(X\) 和 \(Y\) 想成一对搭档：联合分布告诉你它们<strong>一起</strong>取值的概率。离散型用二维表格表示；连续型用平面上的密度表示，概率等于某块区域的体积（或密度在区域上的二重积分）。</p>
+  <p>边缘分布只关心其中一个，另一个不管；条件分布则是已经知道其中一个的值后，另一个怎么分布。独立性问的是：知道 \(Y\) 后，\(X\) 的分布会不会改变？</p>
+</section>
+
+<section class="lesson-section" id="s3-1">
+  <div class="section-head"><span class="section-no">3.1</span><h2>联合分布函数与联合分布律</h2></div>
+  <p><strong>联合分布函数：</strong>\(F(x,y)=P(X\le x,\ Y\le y)\)，表示随机点 \((X,Y)\) 落在以 \((x,y)\) 为右上角的左下无穷矩形里的概率。</p>
+  <p>四条性质与一维完全平行：对每个变量单调不减；\(F(-\infty,y)=F(x,-\infty)=0,\ F(+\infty,+\infty)=1\)；对每个变量右连续；矩形概率</p>
+  \[
+  P(a&lt;X\le b,\ c&lt;Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).
+  \]
+  <p>四个角“一加两减再加”：右上是正，左上和右下是负，左下是正。</p>
+  <p><strong>离散型联合分布律：</strong>\(p_{ij}=P(X=x_i,Y=y_j)\)，满足 \(p_{ij}\ge0\)，\(\sum_i\sum_j p_{ij}=1\)。表格中行对应 \(X\) 的取值、列对应 \(Y\) 的取值。</p>
+  <p><strong>边缘分布律：</strong>把不需要的变量加掉：</p>
+  \[
+  P(X=x_i)=\sum_j p_{ij}\quad(\text{行和}),\qquad P(Y=y_j)=\sum_i p_{ij}\quad(\text{列和}).
+  \]
+  <p>口诀：“求谁保留谁，另一个加掉/积掉。”两个边缘分布各自求和都必须为 1。</p>
+</section>
+
+<section class="lesson-section" id="s3-2">
+  <div class="section-head"><span class="section-no">3.2</span><h2>连续型联合密度与边缘密度</h2></div>
+  <p>若存在非负可积的 \(f(x,y)\)，使</p>
+  \[
+  F(x,y)=\int_{-\infty}^x\int_{-\infty}^y f(u,v)\,dv\,du,
+  \]
+  <p>则称 \(f\) 为联合概率密度，满足 \(f\ge0\)，\(\iint_{\mathbb R^2}f(x,y)\,dxdy=1\)。区域 \(D\) 的概率是 \(P((X,Y)\in D)=\iint_D f(x,y)\,dxdy\)。</p>
+  <div class="callout key"><strong>边缘密度：把另一个变量积分掉</strong>
+    \[
+    f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy,\qquad f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)\,dx.
+    \]
+    <p>操作三步：①画出密度非零的区域；②固定 \(x\)，画一条竖线；③看竖线与区域的交段，读出 \(y\) 的上下限。积分限随 \(x\) 变化时，结果必然是分段函数。</p>
+  </div>
+  <p><strong>条件密度：</strong>当 \(f_Y(y)>0\) 时，</p>
+  \[
+  f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}.
+  \]
+  <p>离散型同理：\(P(X=x_i\mid Y=y_j)=\frac{p_{ij}}{P(Y=y_j)}\)。理解：固定 \(y\) 沿水平线切一刀，把这一刀的密度除以切片总量 \(f_Y(y)\)，重新归一化成 1。条件密度的定义域通常比原区域窄。</p>
+</section>
+
+<section class="lesson-section" id="s3-3">
+  <div class="section-head"><span class="section-no">3.3</span><h2>独立性：三种等价判法与一个充分条件</h2></div>
+  <div class="callout key"><strong>独立的三张“准考证”</strong>
+    <ul>
+      <li>分布函数：\(F(x,y)=F_X(x)F_Y(y)\) 对所有 \(x,y\) 成立；</li>
+      <li>离散型：\(p_{ij}=P(X=x_i)P(Y=y_j)\) 对所有格成立；</li>
+      <li>连续型：\(f(x,y)=f_X(x)f_Y(y)\) 在连续点处（几乎处处）成立。</li>
+    </ul>
+  </div>
+  <p><strong>实用判据：</strong>如果联合密度的非零区域是“矩形”（与 \(x,y\) 的范围可分开），且 \(f(x,y)\) 能分解成只含 \(x\) 的因子乘只含 \(y\) 的因子，那么独立；若非零区域是三角形、圆等“非矩形”，通常一定不独立，因为一个变量的取值范围随另一个变化。</p>
+  <p><strong>二维均匀分布：</strong>在区域 \(D\)（面积为 \(A\)）上均匀，则 \(f(x,y)=1/A\) 在 \(D\) 内，其他为 0。一切概率都化为面积比，不必做二重积分。</p>
+  <p><strong>二维正态分布：</strong>记住三条结论：①边缘仍是正态：\(X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)\)，与相关系数 \(\rho\) 无关；②对二维正态，\(X,Y\) 独立 \(\Leftrightarrow \rho=0\)；③任意线性组合 \(aX+bY\) 仍服从正态分布。注意：一般情形“不相关”推不出“独立”。</p>
+</section>
+
+<section class="lesson-section" id="s3-4">
+  <div class="section-head"><span class="section-no">3.4</span><h2>和的分布（卷积）与最大值、最小值</h2></div>
+  <p>设 \(X,Y\) 独立，\(Z=X+Y\)，则</p>
+  \[
+  f_Z(z)=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,dx.
+  \]
+  <p>离散型对应：\(P(Z=z_k)=\sum_i P(X=x_i)P(Y=z_k-x_i)\)。不要背公式直接套：先把 \(f_X(x)\) 与 \(f_Y(z-x)\) 的非零条件写成关于 \(x\) 的不等式，求交集；交集随 \(z\) 变化，就必须分段。</p>
+  <div class="callout tip"><strong>独立正态的可加性</strong><p>若 \(X\sim N(\mu_1,\sigma_1^2),Y\sim N(\mu_2,\sigma_2^2)\) 独立，则</p>
+    \[
+    X+Y\sim N(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2).
+    \]
+    <p>均值相加，方差相加；标准差不能直接相加。更一般地，独立正态的任意线性组合仍正态。</p></div>
+  <p><strong>最大值与最小值：</strong>设 \(X_1,\ldots,X_n\) 相互独立，分布函数分别为 \(F_i\)，则</p>
+  \[
+  F_{\max}(z)=\prod_{i=1}^nF_i(z),\qquad F_{\min}(z)=1-\prod_{i=1}^n\bigl[1-F_i(z)\bigr].
+  \]
+  <p>记忆：“最大 ≤ z”要求每个都 ≤ z，直接乘起来；“最小 ≤ z”的反面是“每个都 > z”，所以用 1 减乘积。串联系统寿命是各元件寿命的最小值，并联系统寿命是最大值。</p>
+  <p><strong>变量变换（了解）：</strong>若 \((X,Y)\to(U,V)\) 有唯一反解，雅可比行列式 \(J=\frac{\partial(x,y)}{\partial(u,v)}\)，则 \(f_{U,V}(u,v)=f_{X,Y}(x(u,v),y(u,v))\,|J|\)。大多数考题用分布函数法更稳。</p>
+</section>
+
+<section class="content-card examples-card">
+  <span class="card-kicker">典型例题 · 先自己做，再看步骤</span>
+  <h2>例题精讲</h2>
+  <details class="example"><summary><span>例 3-1 一张联合分布表的全套问题</span><span class="tag">边缘 · 条件 · 独立</span></summary>
+    <div class="example-body"><p class="prompt">设 \((X,Y)\) 的联合分布律如下。求：（1）\(X,Y\) 的边缘分布律；（2）\(P(X+Y=1)\)；（3）\(P(X=0\mid Y=1)\)；（4）判断 \(X,Y\) 是否独立。</p>
+    <div class="table-wrap"><table><thead><tr><th>\(X\backslash Y\)</th><th>0</th><th>1</th><th>2</th><th>行和</th></tr></thead><tbody><tr><td>0</td><td>0.1</td><td>0.2</td><td>0.1</td><td>0.4</td></tr><tr><td>1</td><td>0.2</td><td>0.3</td><td>0.1</td><td>0.6</td></tr><tr><th>列和</th><th>0.3</th><th>0.5</th><th>0.2</th><th>1</th></tr></tbody></table></div>
+    <p class="hint"><strong>先想：</strong>边缘就是行和、列和；条件概率的分母用 \(P(Y=1)\)。</p>
+    <ol><li>\(P(X=0)=0.4,\ P(X=1)=0.6\)；\(P(Y=0)=0.3,\ P(Y=1)=0.5,\ P(Y=2)=0.2\)。</li><li>\(X+Y=1\) 的格子是 \((0,1),(1,0)\)，故概率 \(=0.2+0.2=0.4\)。</li><li>\(P(X=0\mid Y=1)=\frac{P(X=0,Y=1)}{P(Y=1)}=\frac{0.2}{0.5}=0.4\)。</li><li>检查 \((0,0)\)：\(p_{00}=0.1\)，而 \(P(X=0)P(Y=0)=0.4\times0.3=0.12\)，不相等，所以不独立。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）见上；（2）0.4；（3）0.4；（4）不独立。</p></div>
+  </details>
+  <details class="example"><summary><span>例 3-2 三角形上的联合密度：边缘与条件</span><span class="tag">积分限 · 必考</span></summary>
+    <div class="example-body"><p class="prompt">设 \((X,Y)\) 在区域 \(D:\ 0&lt;y&lt;x&lt;1\) 上服从均匀分布。（1）求联合密度；（2）求边缘密度 \(f_X,f_Y\)；（3）求 \(P(X+Y\le1)\)；（4）判断独立性，并求 \(f_{Y\mid X}(y\mid x)\)。</p>
+    <p class="hint"><strong>先想：</strong>区域是直角三角形，面积 \(\frac12\)，所以均匀密度是面积的倒数 2。固定 \(x\) 时，竖线与区域交于 \(0&lt;y&lt;x\)。</p>
+    <ol><li>面积 \(=\frac12\)，故 \(f(x,y)=2\)（\(0&lt;y&lt;x&lt;1\)），其他为 0。</li><li>\(f_X(x)=\int_0^x2\,dy=2x,\ 0&lt;x&lt;1\)；\(f_Y(y)=\int_y^1 2\,dx=2(1-y),\ 0&lt;y&lt;1\)。两者各自积分都是 1。</li><li>在 \(D\) 中满足 \(x+y\le1\) 的区域是顶点 \((0,0),(\frac12,\frac12),(1,0)\) 的三角形，面积 \(\frac14\)。故概率 \(=2\times\frac14=\frac12\)。</li><li>在 \(0&lt;y&lt;x&lt;1\) 内，\(2\ne(2x)\cdot2(1-y)\)，不独立。条件密度 \(f_{Y\mid X}(y\mid x)=\frac{2}{2x}=\frac1x,\ 0&lt;y&lt;x\)，即给定 \(X=x\) 后 \(Y\sim U(0,x)\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）\(f=2\) 在 \(D\) 内；（2）见上；（3）\(\frac12\)；（4）不独立，\(f_{Y\mid X}(y\mid x)=\frac1x\ (0&lt;y&lt;x)\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 3-3 条件概率：已知 \(X=\frac34\)</span><span class="tag">条件分布</span></summary>
+    <div class="example-body"><p class="prompt">承例 3-2，求 \(P(Y\le\frac12\mid X=\frac34)\)。</p>
+    <p class="hint"><strong>先想：</strong>由条件密度，给定 \(X=x\) 时 \(Y\) 在 \((0,x)\) 上均匀。</p>
+    <ol><li>\(f_{Y\mid X}(y\mid x)=\frac1x,\ 0&lt;y&lt;x\)。</li><li>取 \(x=\frac34\)，\(P(Y\le\frac12\mid X=\frac34)=\int_0^{1/2}\frac{1}{3/4}\,dy=\frac12\times\frac43=\frac23\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(\frac23\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 3-4 矩形 + 可分离密度 ⇒ 独立</span><span class="tag">独立性</span></summary>
+    <div class="example-body"><p class="prompt">设 \(f(x,y)=2e^{-x-2y}\)（\(x>0,y>0\)），其他为 0。求边缘密度并判断 \(X,Y\) 是否独立。</p>
+    <p class="hint"><strong>先想：</strong>\(2e^{-x-2y}=e^{-x}\cdot2e^{-2y}\)，而且非零区域是第一象限的“矩形”。</p>
+    <ol><li>\(f_X(x)=\int_0^{+\infty}2e^{-x-2y}dy=e^{-x}\ (x>0)\)。</li><li>\(f_Y(y)=\int_0^{+\infty}2e^{-x-2y}dx=2e^{-2y}\ (y>0)\)。</li><li>\(f_X(x)f_Y(y)=e^{-x}\cdot2e^{-2y}=f(x,y)\)，且区域可分离，所以独立。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(X\sim E(1)\)，\(Y\sim E(2)\)，独立。</p></div>
+  </details>
+  <details class="example"><summary><span>例 3-5 两个均匀分布之和：经典分段卷积</span><span class="tag">卷积</span></summary>
+    <div class="example-body"><p class="prompt">设 \(X\sim U(0,1),Y\sim U(0,1)\) 且相互独立，求 \(Z=X+Y\) 的概率密度。</p>
+    <p class="hint"><strong>先想：</strong>\(f_Z(z)=\int f_X(x)f_Y(z-x)dx\)。被积函数非零要求 \(0&lt;x&lt;1\) 且 \(0&lt;z-x&lt;1\)，即 \(\max(0,z-1)&lt;x&lt;\min(1,z)\)。</p>
+    <ol><li>当 \(z\le0\) 或 \(z\ge2\)，交集为空，\(f_Z(z)=0\)。</li><li>当 \(0&lt;z&lt;1\)，交集为 \(0&lt;x&lt;z\)，长度 \(z\)，故 \(f_Z(z)=z\)。</li><li>当 \(1\le z&lt;2\)，交集为 \(z-1&lt;x&lt;1\)，长度 \(2-z\)，故 \(f_Z(z)=2-z\)。</li><li>合并并验算：图形是顶点在 \((1,1)\) 的三角形，面积 1。</li></ol>
+    <p class="answer"><strong>答案：</strong>\[f_Z(z)=\begin{cases}z,&0&lt;z&lt;1,\\2-z,&1\le z&lt;2,\\0,&\text{其他}.\end{cases}\]</p></div>
+  </details>
+  <details class="example"><summary><span>例 3-6 正态相加与串联/并联寿命</span><span class="tag">正态可加 · 最值</span></summary>
+    <div class="example-body"><p class="prompt">（1）\(X\sim N(1,4),Y\sim N(2,9)\) 独立，求 \(Z=X+Y\) 的分布。（2）三个独立元件寿命均服从 \(E(0.1)\)，分别求串联、并联系统寿命的分布或均值。</p>
+    <p class="hint"><strong>先想：</strong>正态相加：均值加、方差加；串联取最小值，并联取最大值。</p>
+    <ol><li>\(Z\sim N(1+2,4+9)=N(3,13)\)。</li><li>单个元件 \(F(z)=1-e^{-0.1z}\)。串联寿命 \(T_{\rm 串}=\min\)，\(P(T_{\rm 串}>z)=P(X_1>z,X_2>z,X_3>z)=e^{-0.3z}\)，所以 \(T_{\rm 串}\sim E(0.3)\)，平均寿命 \(1/0.3=10/3\)，是单个平均 10 的 \(\frac13\)。</li><li>并联寿命 \(T_{\rm 并}=\max\)，\(F_{\max}(z)=(1-e^{-0.1z})^3,\ z>0\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）\(N(3,13)\)；（2）串联 \(E(0.3)\)、平均 \(10/3\)；并联分布函数 \((1-e^{-0.1z})^3\ (z>0)\)。</p></div>
+  </details>
+</section>
+
+<section class="content-card pitfalls-card">
+  <span class="card-kicker">易错诊所</span>
+  <h2>本章易错点</h2>
+  <div class="pitfall"><h3>1. 边缘分布的“和”与“积分”搞错对象</h3><p><span class="wrong">错：</span>求 \(f_X(x)\) 时对 \(x\) 积分；离散型求 \(P(X=x_i)\) 时对列求和。</p><p><span class="why">为什么错：</span>边缘 \(f_X\) 是“消去 \(Y\)”，应对 \(y\) 积分；离散型行和给 \(X\)、列和给 \(Y\)。</p><p><span class="right">正确做法：</span>求谁保留谁，对另一个积分。检查结果中不应再出现被积掉的变量。</p></div>
+  <div class="pitfall"><h3>2. 三角形区域的积分限不随 \(x\) 变</h3><p><span class="wrong">错：</span>在 \(0&lt;y&lt;x&lt;1\) 上求 \(f_X\) 时，把 \(y\) 的积分上限写成 1。</p><p><span class="why">为什么错：</span>固定 \(x\) 时竖线与三角形相交的 \(y\) 范围是 \(0&lt;y&lt;x\)，不是 \(0&lt;y&lt;1\)。写成 1 会使 \(f_X\) 在 \((0,1)\) 上积分为 2。</p><p><span class="right">正确做法：</span>画区域 → 画竖线 → 读出交段端点 → 算完立即验算边缘积分为 1。</p></div>
+  <div class="pitfall"><h3>3. 条件密度的分母与定义域</h3><p><span class="wrong">错：</span>写 \(f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_X(x)}\)，或条件密度算出后不写范围。</p><p><span class="why">为什么错：</span>条件 \(Y=y\) 下 \(X\) 的分布，分母必须是 \(f_Y(y)\)；切片后 \(X\) 的范围通常变窄。</p><p><span class="right">正确做法：</span>先写 \(f_Y(y)\)，再写 \(f_{X\mid Y}(x\mid y)=f(x,y)/f_Y(y)\)，并标明 \(x\) 的允许范围。</p></div>
+  <div class="pitfall"><h3>4. 独立性只查一格</h3><p><span class="wrong">错：</span>查了一格发现 \(p_{ij}=P(X=x_i)P(Y=y_j)\)，就断言独立。</p><p><span class="why">为什么错：</span>独立要求所有格都满足乘积式；一格成立不能推出整体成立，一格不成立即可否定独立。</p><p><span class="right">正确做法：</span>判独立：验证所有格，或用“矩形区域 + 可分离”的充分条件；判不独立：给一个反例格即可。</p></div>
+  <div class="pitfall"><h3>5. 卷积的积分限与分段</h3><p><span class="wrong">错：</span>两个 \(U(0,1)\) 相加，直接把 \(z\) 从 0 到 2 写成一个积分式。</p><p><span class="why">为什么错：</span>被积函数非零要求同时满足 \(0&lt;x&lt;1\) 和 \(0&lt;z-x&lt;1\)，交集长度随 \(z\) 变化。</p><p><span class="right">正确做法：</span>画正方形 + 斜线，按 \(z\) 的位置分段，最后验算总积分为 1。</p></div>
+  <div class="pitfall"><h3>6. 最大值、最小值公式记反</h3><p><span class="wrong">错：</span>写 \(F_{\max}(z)=1-\prod_i[1-F_i(z)]\)。</p><p><span class="why">为什么错：</span>“最大 ≤ z”等价于“每个都 ≤ z”，直接是乘积；写成 1 减乘积得到的是最小值。</p><p><span class="right">正确做法：</span>串联取最小，并联取最大。用 \(z\to+\infty\) 时两者都应趋于 1 来检验。</p></div>
+  <div class="pitfall"><h3>7. 独立正态相加，把标准差相加</h3><p><span class="wrong">错：</span>\(X\sim N(1,4),Y\sim N(2,9)\) 独立，写 \(X+Y\sim N(3,13)\) 后又说标准差是 \(2+3=5\)。</p><p><span class="why">为什么错：</span>方差可加：\(4+9=13\)，标准差是 \(\sqrt{13}\)，不是 5。</p><p><span class="right">正确做法：</span>先加方差，再开方得标准差。</p></div>
+</section>
+
+<section class="content-card formula-card">
+  <span class="card-kicker">公式速记</span>
+  <h2>本章必背公式</h2>
+  <div class="formula-list">
+    <div><span>矩形概率</span>\[P(a&lt;X\le b,c&lt;Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c)\]</div>
+    <div><span>边缘</span>\[f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy,\quad P(X=x_i)=\sum_jp_{ij}\]</div>
+    <div><span>条件</span>\[f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)},\quad P(X=x_i\mid Y=y_j)=\frac{p_{ij}}{P(Y=y_j)}\]</div>
+    <div><span>独立</span>\[f(x,y)=f_X(x)f_Y(y)\quad\text{或}\quad p_{ij}=P(X=x_i)P(Y=y_j)\]</div>
+    <div><span>卷积</span>\[f_{X+Y}(z)=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,dx\]</div>
+    <div><span>正态可加</span>\[X+Y\sim N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)\]</div>
+    <div><span>最值分布</span>\[F_{\max}(z)=\prod_iF_i(z),\quad F_{\min}(z)=1-\prod_i[1-F_i(z)]\]</div>
+    <div><span>二维均匀</span>\[f(x,y)=\frac1{|D|}\ (x,y)\in D,\qquad P(A)=\frac{|A|}{|D|}\]</div>
+  </div>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">30 秒自测</span>
+  <h2>本章小测</h2>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">1. 联合分布表中，求 \(X\) 的边缘分布应当如何做？</p>
+    <div class="quiz-options"><button data-choice="A">A. 对列求和</button><button data-choice="B">B. 对行求和</button><button data-choice="C">C. 对每格开方</button><button data-choice="D">D. 取对角线的数</button></div>
+    <p class="quiz-feedback" hidden>固定 \(X=x_i\)，把所有 \(Y\) 对应的格相加，就是行和。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">2. \((X,Y)\) 在三角形 \(0&lt;y&lt;x&lt;1\) 上均匀分布，\(f_X(x)\) 等于？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(1\)</button><button data-choice="B">B. \(2\)</button><button data-choice="C">C. \(2x\)</button><button data-choice="D">D. \(2(1-x)\)</button></div>
+    <p class="quiz-feedback" hidden>联合密度 \(f=2\)，固定 \(x\) 后 \(y\in(0,x)\)，所以 \(f_X(x)=\int_0^x2\,dy=2x\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="D">
+    <p class="quiz-q">3. 两个独立随机变量 \(X\sim N(1,4),Y\sim N(2,9)\)，则 \(X+Y\) 服从？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(N(3,5)\)</button><button data-choice="B">B. \(N(3,25)\)</button><button data-choice="C">C. \(N(3,6)\)</button><button data-choice="D">D. \(N(3,13)\)</button></div>
+    <p class="quiz-feedback" hidden>均值相加：\(1+2=3\)；方差相加：\(4+9=13\)。不是标准差相加。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="A">
+    <p class="quiz-q">4. 三个独立同分布随机变量，分布函数均为 \(F\)。最大值 \(M\) 的分布函数是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(F(z)^3\)</button><button data-choice="B">B. \(1-[1-F(z)]^3\)</button><button data-choice="C">C. \(3F(z)\)</button><button data-choice="D">D. \(F(z)\)</button></div>
+    <p class="quiz-feedback" hidden>“最大 ≤ z”要求三个都 ≤ z，独立相乘得 \(F(z)^3\)。选项 B 是最小值的分布函数。</p>
+  </div>
+</section>
+<div class="chapter-finish"><button class="btn primary" type="button" data-complete-chapter="3" aria-pressed="false">标记本章已学完</button><span class="finish-hint">学完一遍后再点，进度只保存在当前浏览器。</span></div>
+<nav class="chapter-nav" aria-label="章节导航"><a class="prev" href="chapter-2.html"><small>← 上一章</small><strong>一维随机变量及其分布</strong></a><a class="next" href="chapter-4.html"><small>下一章 →</small><strong>随机变量的数字特征</strong></a></nav>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="active" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

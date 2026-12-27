@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一维随机变量及其分布 · 概率论与数理统计零基础精讲</title>
+<meta name="description" content="一维随机变量及其分布：把事件变成数：分布函数、分布律与密度。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:title" content="一维随机变量及其分布 · 概率论与数理统计零基础精讲">
+<meta property="og:description" content="一维随机变量及其分布：把事件变成数：分布函数、分布律与密度。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="chapter-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link active " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero">
+  <div class="eyebrow">CHAPTER 02 · 原讲义 P18–P29</div>
+  <h1>一维随机变量及其分布</h1>
+  <p class="chapter-sub">把事件变成数：分布函数、分布律与密度</p>
+  <p class="lead">上一章用“事件”说话，但事件是集合，没法直接求导、积分。这一章给每个样本点贴一个实数标签，于是“事件”变成“不等式”，概率变成“对密度积分”。</p>
+  <div class="goal-grid">
+    <div><span>学完你会</span><p>由分布函数反读区间概率，记住“右连续”</p></div>
+    <div><span>学完你会</span><p>认出五大离散分布，会做泊松近似</p></div>
+    <div><span>学完你会</span><p>对正态分布标准化并反向查表</p></div>
+    <div><span>学完你会</span><p>用分布函数法求随机变量函数的分布</p></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2>本章考点地图</h2>
+  <div class="map-list">
+    <div class="map-row"><span class="stars">★★★</span><strong>分布函数四条性质</strong><span>会由 \(F(x)\) 反读概率，注意右连续</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>密度与归一化</strong><span>求常数、算区间概率；密度不是概率</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>正态分布</strong><span>标准化、对称性、反向查表</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>随机变量函数的分布</strong><span>离散合并同值；连续用分布函数法</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>五大离散分布</strong><span>二项、泊松、几何、超几何、0–1</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>泊松近似二项</strong><span>\(n\) 大、\(p\) 小，取 \(\lambda=np\)</span></div>
+  </div>
+</section>
+
+<section class="content-card scaffold-card">
+  <span class="card-kicker">零基础先修 · 先理解“随机变量”</span>
+  <h2>随机变量不是“随机的数”，而是“给结果贴数字标签”</h2>
+  <p>掷骰子时，结果可能是“一点、二点……”；给它们分别贴上数字 1、2、…、6，就得到随机变量 \(X\)。试验前不知道 \(X\) 取几，但每个值出现的概率是确定的。离散型取值能逐个列出；连续型取值充满区间，例如等车时间。</p>
+  <p><strong>分布函数</strong>是统一描述两类随机变量的工具：\(F(x)=P(X\le x)\)。它像一个“累计概率账户”：从左到右不断累加，到 \(x\) 时告诉你“不超过 \(x\)”已经积累了多少概率。</p>
+</section>
+
+<section class="lesson-section" id="s2-1">
+  <div class="section-head"><span class="section-no">2.1</span><h2>分布函数：四条性质与区间概率</h2></div>
+  <p><strong>定义：</strong>\(F(x)=P(X\le x)\)，\(-\infty&lt;x&lt;+\infty\)。</p>
+  <div class="callout key"><strong>四条性质（必背）</strong>
+    <ul>
+      <li>单调不减：\(x_1&lt;x_2\Rightarrow F(x_1)\le F(x_2)\)；</li>
+      <li>规范性：\(F(-\infty)=0,\ F(+\infty)=1\)；</li>
+      <li>右连续：\(F(x)=F(x+0)\)；</li>
+      <li>跳跃高度：\(P(X=a)=F(a)-F(a-)\)，其中 \(F(a-)=\lim_{x\to a^-}F(x)\)。</li>
+    </ul>
+  </div>
+  <p>区间概率统一用“右端函数值减左端左极限”：</p>
+  \[
+  P(a&lt;X\le b)=F(b)-F(a),\qquad P(X&lt;a)=F(a-),
+  \]
+  \[
+  P(X\ge a)=1-F(a-),\qquad P(X=a)=F(a)-F(a-).
+  \]
+  <p><strong>为什么是右连续？</strong>因为 \(X\le x\) 的右端点是闭的。\(x\) 从右侧逼近 \(a\) 时，集合始终包含 \(a\)，概率不变；从左侧逼近时会丢掉 \(a\)，概率会突然下降。离散型分布函数在取值点跳跃，跳跃后的高度才是该点的函数值。</p>
+</section>
+
+<section class="lesson-section" id="s2-2">
+  <div class="section-head"><span class="section-no">2.2</span><h2>离散型：分布律与五大分布</h2></div>
+  <p>若 \(X\) 的所有可能取值为 \(x_1,x_2,\ldots\)，且 \(P(X=x_i)=p_i\)，则称 \(p_i\) 为<strong>分布律</strong>。它必须满足 \(p_i\ge0\) 且 \(\sum_i p_i=1\)。分布函数 \(F(x)=\sum_{x_i\le x}p_i\)。</p>
+  <div class="table-wrap"><table><thead><tr><th>分布</th><th>分布律</th><th>什么时候用</th></tr></thead><tbody>
+    <tr><td>0–1 分布</td><td>\(P(X=1)=p,\ P(X=0)=1-p\)</td><td>一次试验，只有成败两种结果</td></tr>
+    <tr><td>二项分布 \(B(n,p)\)</td><td>\(P(X=k)=C_n^kp^k(1-p)^{n-k}\)</td><td>\(n\) 次独立重复，每次成功概率相同</td></tr>
+    <tr><td>泊松分布 \(P(\lambda)\)</td><td>\(P(X=k)=\dfrac{\lambda^k}{k!}e^{-\lambda}\)</td><td>单位时间/面积内的到达次数、稀有事件计数</td></tr>
+    <tr><td>几何分布 \(G(p)\)</td><td>\(P(X=k)=(1-p)^{k-1}p,\ k=1,2,\ldots\)</td><td>首次成功所需的试验次数</td></tr>
+    <tr><td>超几何分布</td><td>\(P(X=k)=\dfrac{C_M^kC_{N-M}^{n-k}}{C_N^n}\)</td><td>\(N\) 件含 \(M\) 件次品，不放回取 \(n\) 件</td></tr>
+  </tbody></table></div>
+  <p><strong>几何分布的无记忆性：</strong>若 \(X\sim G(p)\)，则对 \(m,n\ge1\)，</p>
+  \[
+  P(X>m+n\mid X>m)=P(X>n)=(1-p)^n.
+  \]
+  <p>含义：“已经失败了 \(m\) 次”不改变“还要再等几次”的分布，因为每次试验独立。</p>
+  <div class="callout tip"><strong>泊松定理：二项的极限</strong><p>当 \(n\to\infty,\ p_n\to0,\ np_n\to\lambda\) 时，</p>
+    \[
+    C_n^kp^k(1-p)^{n-k}\longrightarrow\frac{\lambda^k}{k!}e^{-\lambda}.
+    \]
+    <p>实用规则：\(n\) 较大（如 \(n\ge50\)）、\(p\) 较小（如 \(p\le0.1\)）且 \(\lambda=np\) 适中时，用 \(\lambda=np\) 的泊松分布近似二项。不要写成 \(\lambda=p\) 或 \(n/p\)。</p></div>
+</section>
+
+<section class="lesson-section" id="s2-3">
+  <div class="section-head"><span class="section-no">2.3</span><h2>连续型：密度、均匀、指数与正态</h2></div>
+  <p>若存在非负可积函数 \(f(x)\)，使 \(F(x)=\int_{-\infty}^x f(t)\,dt\)，则称 \(X\) 为连续型随机变量，\(f\) 为概率密度。此时在 \(f\) 的连续点处 \(F'(x)=f(x)\)，并且</p>
+  \[
+  P(a&lt;X\le b)=\int_a^b f(x)\,dx,\qquad P(X=a)=0.
+  \]
+  <div class="callout warn"><strong>密度不是概率。</strong><p>\(f(x)\) 可以大于 1；只有积分才是概率。连续型随机变量取任一点的概率为 0，但“取到该点”并非不可能事件——这是公理体系无法区分的零概率事件。</p></div>
+  <div class="table-wrap"><table><thead><tr><th>分布</th><th>密度/分布函数</th><th>关键点</th></tr></thead><tbody>
+    <tr><td>均匀 \(U(a,b)\)</td><td>\(f(x)=\dfrac1{b-a},\ a&lt;x&lt;b\)</td><td>区间内等可能，概率 = 长度比</td></tr>
+    <tr><td>指数 \(E(\lambda)\)</td><td>\(f(x)=\lambda e^{-\lambda x},\ x>0\)；\(F(x)=1-e^{-\lambda x}\)</td><td>无记忆性，寿命/等待时间；\(E(X)=1/\lambda\)</td></tr>
+    <tr><td>正态 \(N(\mu,\sigma^2)\)</td><td>\(f(x)=\dfrac1{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)</td><td>对称、标准化、\(3\sigma\) 原则</td></tr>
+  </tbody></table></div>
+  <div class="callout key"><strong>正态分布的五个必用结论</strong>
+    <ul>
+      <li>标准化：若 \(X\sim N(\mu,\sigma^2)\)，则 \(Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)\)，且 \(P(X\le x)=\Phi\!\left(\dfrac{x-\mu}{\sigma}\right)\)。</li>
+      <li>对称性：\(\Phi(-z)=1-\Phi(z)\)，所以 \(P(|Z|\le z)=2\Phi(z)-1\)。</li>
+      <li>\(3\sigma\) 原则：\(P(|X-\mu|&lt;3\sigma)\approx99.73\%\)；\(1\sigma\) 约 68.27%，\(2\sigma\) 约 95.45%。</li>
+      <li>线性变换封闭：\(aX+b\sim N(a\mu+b,\ a^2\sigma^2)\)，方差乘 \(a^2\)，不是 \(a\)。</li>
+      <li>常用数值：\(\Phi(1.96)=0.975,\ \Phi(1.645)\approx0.95,\ \Phi(2)=0.9772,\ \Phi(3)=0.9987\)。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lesson-section" id="s2-4">
+  <div class="section-head"><span class="section-no">2.4</span><h2>随机变量函数的分布：先 CDF，再求导</h2></div>
+  <p><strong>离散型：</strong>先算每个 \(X=x_i\) 对应的 \(Y=g(x_i)\)，再把相同 \(Y\) 值的概率合并，最后检查概率和为 1。</p>
+  <p><strong>连续型万能法（分布函数法）：</strong>求 \(F_Y(y)=P(Y\le y)=P(g(X)\le y)\)。把不等式解成关于 \(X\) 的区间，用 \(X\) 的分布表示，再对 \(y\) 求导得 \(f_Y(y)=F_Y'(y)\)。当 \(g\) 不单调时，\(g(X)\le y\) 可能对应两段区间，必须分段讨论。</p>
+  <div class="callout key"><strong>单调变换公式（快速法）</strong><p>若 \(g\) 严格单调且可导，反函数为 \(x=g^{-1}(y)\)，则</p>
+    \[
+    f_Y(y)=f_X(g^{-1}(y))\left|\frac{d}{dy}g^{-1}(y)\right|.
+    \]
+    <p>绝对值不能漏；它来自换元。值域外密度写 0，最后一定验算全实轴积分为 1。</p></div>
+</section>
+
+<section class="content-card examples-card">
+  <span class="card-kicker">典型例题 · 先自己做，再看步骤</span>
+  <h2>例题精讲</h2>
+  <details class="example"><summary><span>例 2-1 由分布律写分布函数</span><span class="tag">阶梯函数 · 右连续</span></summary>
+    <div class="example-body"><p class="prompt">设 \(X\) 的分布律为 \(P(X=0)=0.2,\ P(X=1)=0.5,\ P(X=2)=0.3\)。求 \(F(x)\)，并求 \(P(0&lt;X\le2)\)、\(P(X&lt;1)\)、\(P(X\ge1)\)。</p>
+    <p class="hint"><strong>先想：</strong>离散型 \(F\) 是阶梯函数，在取值点跳跃，每段右端点取等号。</p>
+    <ol><li>\(x&lt;0\) 时 \(F(x)=0\)；</li><li>\(0\le x&lt;1\) 时 \(F(x)=0.2\)；\(1\le x&lt;2\) 时 \(F(x)=0.2+0.5=0.7\)；\(x\ge2\) 时 \(F(x)=1\)。</li><li>\(P(0&lt;X\le2)=F(2)-F(0)=1-0.2=0.8\)。</li><li>\(P(X&lt;1)=F(1-)=0.2\)；\(P(X\ge1)=1-F(1-)=0.8\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(F(x)\) 如上；三个概率依次为 \(0.8,\ 0.2,\ 0.8\)。注意 \(P(X&lt;1)\) 要取左极限。</p></div>
+  </details>
+  <details class="example"><summary><span>例 2-2 二项分布与泊松近似</span><span class="tag">泊松定理</span></summary>
+    <div class="example-body"><p class="prompt">某设备有 200 个元件，每个元件故障率为 0.002，各元件独立。（1）求恰有 2 个元件故障的精确概率；（2）用泊松分布近似求它。</p>
+    <p class="hint"><strong>先想：</strong>故障个数 \(X\sim B(200,0.002)\)，\(n\) 大、\(p\) 小，\(\lambda=np=0.4\)。</p>
+    <ol><li>精确式：\(P(X=2)=C_{200}^2(0.002)^2(0.998)^{198}\approx0.05355\)。</li><li>取 \(\lambda=np=200\times0.002=0.4\)，\(P(X\approx2)\approx\frac{0.4^2}{2!}e^{-0.4}\approx0.05363\)。</li><li>两者很接近；近似时务必用 \(\lambda=np\)，不能把 \(p\) 当 \(\lambda\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）约 0.05355；（2）约 0.05363。</p></div>
+  </details>
+  <details class="example"><summary><span>例 2-3 正态分布：正向与反向查表</span><span class="tag">标准化</span></summary>
+    <div class="example-body"><p class="prompt">设 \(X\sim N(10,4)\)。求（1）\(P(8&lt;X&lt;12)\)；（2）常数 \(c\) 使 \(P(X\le c)=0.95\)；（3）\(P(X>14)\)。</p>
+    <p class="hint"><strong>先想：</strong>这里方差是 4，所以标准差 \(\sigma=2\)，不是 4。</p>
+    <ol><li>\(P(8&lt;X&lt;12)=P(\frac{8-10}{2}&lt;Z&lt;\frac{12-10}{2})=P(-1&lt;Z&lt;1)\approx0.6827\)。</li><li>\(P(X\le c)=\Phi(\frac{c-10}{2})=0.95\)。查表得 \(z_{0.05}=1.645\)（上侧面积 0.05），故 \(\frac{c-10}{2}=1.645\)，\(c=13.29\)。</li><li>\(P(X>14)=P(Z>2)=1-\Phi(2)\approx0.0228\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）约 0.6827；（2）\(c\approx13.29\)；（3）约 0.0228。</p></div>
+  </details>
+  <details class="example"><summary><span>例 2-4 指数分布的无记忆性</span><span class="tag">寿命问题</span></summary>
+    <div class="example-body"><p class="prompt">某元件寿命 \(X\)（单位：千小时）服从 \(E(0.5)\)。（1）求它工作 2 千小时以上仍正常的概率；（2）已知已正常工作 2 千小时，求它还能再正常工作 2 千小时以上的概率。</p>
+    <p class="hint"><strong>先想：</strong>参数 0.5 是速率 \(\lambda\)，不是均值。</p>
+    <ol><li>\(P(X>2)=e^{-0.5\times2}=e^{-1}\approx0.3679\)。</li><li>\(P(X>4\mid X>2)=P(X>2)\)（无记忆性）\(=e^{-1}\approx0.3679\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）约 0.3679；（2）仍约 0.3679。</p></div>
+  </details>
+  <details class="example"><summary><span>例 2-5 非单调变换：\(Y=X^2\)</span><span class="tag">分布函数法</span></summary>
+    <div class="example-body"><p class="prompt">设 \(X\sim N(0,1)\)，求 \(Y=X^2\) 的概率密度。</p>
+    <p class="hint"><strong>先想：</strong>\(y\le0\) 时 \(Y\le y\) 不可能；\(y>0\) 时 \(X^2\le y\) 等价于 \(-\sqrt y\le X\le\sqrt y\)。不能只用单调公式算一支。</p>
+    <ol><li>\(y\le0\) 时 \(F_Y(y)=0\)。</li><li>\(y>0\) 时 \(F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=2\Phi(\sqrt y)-1\)。</li><li>对 \(y\) 求导：\(f_Y(y)=2\varphi(\sqrt y)\cdot\frac1{2\sqrt y}=\frac1{\sqrt{2\pi y}}e^{-y/2}\)。</li><li>最后写全：\(f_Y(y)=\frac1{\sqrt{2\pi y}}e^{-y/2}\)（\(y>0\)），其他为 0。这正是自由度为 1 的 \(\chi^2\) 分布。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(f_Y(y)=\dfrac1{\sqrt{2\pi y}}e^{-y/2},\ y>0\)；其他为 0。</p></div>
+  </details>
+  <details class="example"><summary><span>例 2-6 含参数的密度：先定常数，再算概率</span><span class="tag">归一化</span></summary>
+    <div class="example-body"><p class="prompt">设 \(X\) 的密度为 \(f(x)=cx^2,\ 0&lt;x&lt;2\)，其他为 0。（1）求 \(c\)；（2）求 \(F(x)\)；（3）求 \(P(1&lt;X&lt;2)\)。</p>
+    <p class="hint"><strong>先想：</strong>先用 \(\int_{-\infty}^{+\infty}f(x)\,dx=1\) 定常数，再积分求 \(F\)。</p>
+    <ol><li>\(\int_0^2 cx^2\,dx=c\cdot\frac83=1\)，所以 \(c=\frac38\)。</li><li>\(x\le0\) 时 \(F=0\)；\(0&lt;x&lt;2\) 时 \(F(x)=\int_0^x\frac38t^2dt=\frac{x^3}{8}\)；\(x\ge2\) 时 \(F=1\)。</li><li>\(P(1&lt;X&lt;2)=F(2)-F(1)=1-\frac18=\frac78\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）\(\frac38\)；（2）\(F(x)=0\ (x\le0),\ \frac{x^3}{8}\ (0&lt;x&lt;2),\ 1\ (x\ge2)\)；（3）\(\frac78\)。</p></div>
+  </details>
+</section>
+
+<section class="content-card pitfalls-card">
+  <span class="card-kicker">易错诊所</span>
+  <h2>本章易错点</h2>
+  <div class="pitfall"><h3>1. 把方差当标准差</h3><p><span class="wrong">错：</span>题目给 \(X\sim N(10,4)\)，标准化时写 \(\frac{x-10}{4}\)。</p><p><span class="why">为什么错：</span>正态分布记号 \(N(\mu,\sigma^2)\) 的第二个参数是方差，标准差是 \(\sigma=2\)。</p><p><span class="right">正确做法：</span>下笔第一步单独写 \(\sigma=2\)，再写 \(\frac{X-\mu}{\sigma}\)。第 6 章之后的参数记号另当别论。</p></div>
+  <div class="pitfall"><h3>2. 把密度值当概率</h3><p><span class="wrong">错：</span>由 \(f(1)=2\) 推出 \(P(X=1)=2\)，或认为密度不能大于 1。</p><p><span class="why">为什么错：</span>连续型随机变量在任一点的概率为 0；密度只在积分意义下才有概率含义。</p><p><span class="right">正确做法：</span>区间概率一律写成 \(\int_a^b f(x)\,dx\)。密度可以大于 1，只要积分为 1。</p></div>
+  <div class="pitfall"><h3>3. 把概率为 0 当成不可能</h3><p><span class="wrong">错：</span>“因为 \(P(X=1)=0\)，所以 \(X\) 不可能等于 1。”</p><p><span class="why">为什么错：</span>连续型随机变量取单点的概率为 0，但该事件并非不可能事件。</p><p><span class="right">正确做法：</span>概率论中“概率为 0”与“不可能事件”不是同一个概念，答题按定义表述。</p></div>
+  <div class="pitfall"><h3>4. 分段函数端点归属与右连续</h3><p><span class="wrong">错：</span>离散型分布函数在 \(x=0\) 处取左段的值 0，丢掉 \(P(X=0)\) 的跳跃。</p><p><span class="why">为什么错：</span>分布函数必须右连续，\(F(x)=P(X\le x)\) 要包含 \(x\) 这一点的概率。</p><p><span class="right">正确做法：</span>离散型的段一律写成“左闭右开”，最后一段 \(x\ge\) 最大值取 1。只有连续型分布函数才可整体求导得密度。</p></div>
+  <div class="pitfall"><h3>5. 函数分布只算一支</h3><p><span class="wrong">错：</span>对 \(Y=X^2\) 直接套单调公式，只算 \(x=\sqrt y\) 一支。</p><p><span class="why">为什么错：</span>两支都映射到同一个 \(y\)，只取一支会漏掉一半概率。</p><p><span class="right">正确做法：</span>非单调时用分布函数法，或把各支反函数的贡献相加；最后写清密度在全实轴上的定义，并验算积分为 1。</p></div>
+  <div class="pitfall"><h3>6. 泊松近似的条件与参数</h3><p><span class="wrong">错：</span>二项分布只要 \(n\) 大就用泊松近似，且取 \(\lambda=p\)。</p><p><span class="why">为什么错：</span>条件是 \(n\) 大且 \(p\) 小、\(\lambda=np\) 适中；取错参数会让均值差很多。</p><p><span class="right">正确做法：</span>写 \(\lambda=np\)。若 \(p\) 不很小、\(n\) 又很大，应改用第 5 章的正态近似。</p></div>
+</section>
+
+<section class="content-card formula-card">
+  <span class="card-kicker">公式速记</span>
+  <h2>本章必背公式</h2>
+  <div class="formula-list">
+    <div><span>分布函数</span>\[F(x)=P(X\le x),\quad P(a&lt;X\le b)=F(b)-F(a)\]</div>
+    <div><span>离散型</span>\[F(x)=\sum_{x_i\le x}p_i,\quad p_i\ge0,\quad \sum_i p_i=1\]</div>
+    <div><span>连续型</span>\[F(x)=\int_{-\infty}^x f(t)\,dt,\quad f(x)=F'(x)\text{（连续点）}\]</div>
+    <div><span>二项与泊松</span>\[P(X=k)=C_n^kp^k(1-p)^{n-k},\quad P(X=k)=\frac{\lambda^k}{k!}e^{-\lambda}\]</div>
+    <div><span>几何分布</span>\[P(X=k)=(1-p)^{k-1}p,\quad P(X>m+n\mid X>m)=P(X>n)\]</div>
+    <div><span>正态标准化</span>\[Z=\frac{X-\mu}{\sigma}\sim N(0,1),\quad P(X\le x)=\Phi\!\left(\frac{x-\mu}{\sigma}\right)\]</div>
+    <div><span>单调变换</span>\[f_Y(y)=f_X(g^{-1}(y))\left|\frac{d}{dy}g^{-1}(y)\right|\]</div>
+    <div><span>泊松近似</span>\[\lambda=np,\quad C_n^kp^k(1-p)^{n-k}\approx\frac{\lambda^k}{k!}e^{-\lambda}\]</div>
+  </div>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">30 秒自测</span>
+  <h2>本章小测</h2>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">1. 设 \(X\sim N(2,9)\)，则 \(P(X&lt;2)\) 等于？</p>
+    <div class="quiz-options"><button data-choice="A">A. 0.025</button><button data-choice="B">B. 0.5</button><button data-choice="C">C. 0.84</button><button data-choice="D">D. 0.975</button></div>
+    <p class="quiz-feedback" hidden>正态分布关于均值 2 对称，所以小于均值的概率是 0.5。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">2. 设 \(X\sim B(100,0.02)\)，用泊松近似，参数 \(\lambda\) 应取？</p>
+    <div class="quiz-options"><button data-choice="A">A. 0.02</button><button data-choice="B">B. 100</button><button data-choice="C">C. 2</button><button data-choice="D">D. 0.2</button></div>
+    <p class="quiz-feedback" hidden>\(\lambda=np=100\times0.02=2\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="A">
+    <p class="quiz-q">3. 连续型随机变量 \(X\) 的密度为 \(f(x)\)，下列说法正确的是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(P(X=a)=0\) 对任意 \(a\) 成立</button><button data-choice="B">B. \(f(x)\) 一定不超过 1</button><button data-choice="C">C. \(f(a)=P(X=a)\)</button><button data-choice="D">D. \(F(x)\) 一定处处可导</button></div>
+    <p class="quiz-feedback" hidden>连续型变量取单点的概率为 0；密度可以大于 1；分布函数可能不可导。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">4. 已知 \(F(x)=P(X\le x)\)，则 \(P(X&lt;1)\) 等于？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(F(1)\)</button><button data-choice="B">B. \(1-F(1)\)</button><button data-choice="C">C. \(F(1-)\)</button><button data-choice="D">D. \(F(1)-F(1-)\)</button></div>
+    <p class="quiz-feedback" hidden>“小于”不包含 1，所以取 \(x\to1^-\) 的左极限 \(F(1-)\)。</p>
+  </div>
+</section>
+<div class="chapter-finish"><button class="btn primary" type="button" data-complete-chapter="2" aria-pressed="false">标记本章已学完</button><span class="finish-hint">学完一遍后再点，进度只保存在当前浏览器。</span></div>
+<nav class="chapter-nav" aria-label="章节导航"><a class="prev" href="chapter-1.html"><small>← 上一章</small><strong>随机事件与概率</strong></a><a class="next" href="chapter-3.html"><small>下一章 →</small><strong>多维随机变量及其分布</strong></a></nav>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="active" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

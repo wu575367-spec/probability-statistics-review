@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>随机事件与概率 · 概率论与数理统计零基础精讲</title>
+<meta name="description" content="随机事件与概率：概率论的语言与四把万能钥匙。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:title" content="随机事件与概率 · 概率论与数理统计零基础精讲">
+<meta property="og:description" content="随机事件与概率：概率论的语言与四把万能钥匙。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="chapter-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link active " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero">
+  <div class="eyebrow">CHAPTER 01 · 原讲义 P4–P17</div>
+  <h1>随机事件与概率</h1>
+  <p class="chapter-sub">概率论的语言与四把万能钥匙</p>
+  <p class="lead">这一章不学复杂积分，只做一件事：把中文题目翻译成事件和概率公式。后面所有章节，都建立在“设事件—写公式—代条件”这套语言上。</p>
+  <div class="goal-grid">
+    <div><span>学完你会</span><p>把“至少、恰好、至多”翻译成集合运算</p></div>
+    <div><span>学完你会</span><p>分清互斥与独立，不再把公式用反</p></div>
+    <div><span>学完你会</span><p>掌握古典概型、条件概率、全概率与贝叶斯</p></div>
+    <div><span>学完你会</span><p>会判断多个事件是否相互独立</p></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2>本章考点地图</h2>
+  <div class="map-list">
+    <div class="map-row"><span class="stars">★★★</span><strong>古典概型与排列组合</strong><span>会数、会除；分子分母同口径</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>条件概率、乘法公式</strong><span>分母别错：已知谁，谁进分母</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>全概率与贝叶斯</strong><span>先找完备事件组；贝叶斯分子只取一项</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>独立性、伯努利概型</strong><span>互斥 ≠ 独立；“至少”优先用对立事件</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>事件运算、德摩根律</strong><span>会用符号翻译文字</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>几何概型</strong><span>先画区域，再算长度或面积之比</span></div>
+  </div>
+</section>
+
+<section class="content-card scaffold-card">
+  <span class="card-kicker">零基础先修 · 3 分钟</span>
+  <h2>把概率想成“给集合称重”</h2>
+  <p>样本空间 \(\Omega\) 是所有可能结果的集合；事件 \(A\) 是 \(\Omega\) 的一个子集。\(A\) 发生，就是试验结果落在 \(A\) 里。概率 \(P(A)\) 是给这个集合称出来的“重量”，规定 \(\Omega\) 的总重量是 1。于是“至少一个发生”就是求并集的重量，“一个都不发生”就是求补集的重量。</p>
+</section>
+
+<section class="lesson-section" id="s1-1">
+  <div class="section-head"><span class="section-no">1.1</span><h2>先把“事件”翻译成集合</h2></div>
+  <p>做一次随机试验，把所有可能出现的结果收集起来，得到<strong>样本空间</strong> \(\Omega\)。其中每个结果叫<strong>样本点</strong> \(\omega\)。随机事件 \(A\) 是 \(\Omega\) 的子集：试验结果落在 \(A\) 里，就说事件 \(A\) 发生了。</p>
+  <p>\(\Omega\) 叫必然事件，\(\varnothing\) 叫不可能事件，只含一个样本点的事件叫基本事件。把事件看成集合，是这一章最重要的观念。</p>
+  <div class="table-wrap"><table><thead><tr><th>文字说法</th><th>符号</th><th>集合含义</th><th>概率要点</th></tr></thead><tbody>
+    <tr><td>\(A\) 发生则 \(B\) 必发生</td><td>\(A\subseteq B\)</td><td>\(A\) 是 \(B\) 的子集</td><td>\(P(A)\le P(B)\)</td></tr>
+    <tr><td>\(A,B\) 至少一个发生</td><td>\(A\cup B\)</td><td>并集</td><td>用加法公式</td></tr>
+    <tr><td>\(A,B\) 同时发生</td><td>\(AB\) 或 \(A\cap B\)</td><td>交集</td><td>\(P(AB)\)</td></tr>
+    <tr><td>\(A\) 发生而 \(B\) 不发生</td><td>\(A-B=A\bar B\)</td><td>差集</td><td>\(P(A)-P(AB)\)</td></tr>
+    <tr><td>\(A,B\) 不能同时发生</td><td>\(AB=\varnothing\)</td><td>互不相容（互斥）</td><td>\(P(A\cup B)=P(A)+P(B)\)</td></tr>
+    <tr><td>\(A\) 不发生</td><td>\(\bar A\) 或 \(A^c\)</td><td>补集</td><td>\(P(\bar A)=1-P(A)\)</td></tr>
+    <tr><td>\(A,B\) 有且仅有一个发生</td><td>\(A\bar B\cup\bar A B\)</td><td>对称差</td><td>两块互斥，直接相加</td></tr>
+  </tbody></table></div>
+  <div class="callout key"><strong>德摩根律（对偶律）</strong>
+    \[
+    \overline{A\cup B}=\bar A\cap\bar B,\qquad \overline{A\cap B}=\bar A\cup\bar B.
+    \]
+    <p>口诀：“横线进括号，并交互换。”推广到 \(n\) 个事件也成立。“至少一个发生”的对立面是“一个都不发生”，这就是几乎所有“至少”题都先转成补集的原因。</p>
+  </div>
+  <p><strong>文字翻译练习。</strong>设 \(A_i\) 表示“第 \(i\) 个产品是正品”（\(i=1,2,3\)）。那么：</p>
+  <ul>
+    <li>三个全是正品：\(A_1A_2A_3\)；</li>
+    <li>至少有一个次品：\(\overline{A_1A_2A_3}=\bar A_1\cup\bar A_2\cup\bar A_3\)；</li>
+    <li>恰好有一个次品：\(\bar A_1A_2A_3\cup A_1\bar A_2A_3\cup A_1A_2\bar A_3\)；</li>
+    <li>至多有一个次品：三个全正品，或恰好一个次品。</li>
+  </ul>
+  <p>规律：“恰好”通常拆成若干互斥项相加；“至少/至多”优先看对立事件或做减法。</p>
+</section>
+
+<section class="lesson-section" id="s1-2">
+  <div class="section-head"><span class="section-no">1.2</span><h2>概率的定义与六条基本性质</h2></div>
+  <p><strong>公理化定义：</strong>对每个事件 \(A\) 指定一个数 \(P(A)\)，满足：</p>
+  <ul>
+    <li>非负性：\(P(A)\ge 0\)；</li>
+    <li>规范性：\(P(\Omega)=1\)；</li>
+    <li>可列可加性：若 \(A_1,A_2,\ldots\) 两两互斥，则 \(P(\bigcup_i A_i)=\sum_i P(A_i)\)。</li>
+  </ul>
+  <p>由这三条可以推出考试要用的全部性质：</p>
+  <div class="formula-grid">
+    <div><span>补集</span>\[P(\bar A)=1-P(A)\]</div>
+    <div><span>减法</span>\[P(A-B)=P(A)-P(AB)\]</div>
+    <div><span>单调</span>\[A\subseteq B\Rightarrow P(A)\le P(B)\]</div>
+    <div><span>加法（两事件）</span>\[P(A\cup B)=P(A)+P(B)-P(AB)\]</div>
+  </div>
+  <p>三个事件的加法公式：</p>
+  \[
+  P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC).
+  \]
+  <div class="callout tip"><strong>为什么交集要减回去？</strong><p>\(A\) 与 \(B\) 各自称重时，\(AB\) 被算了两次；减掉一次后，三事件的 \(ABC\) 会被加三次、减三次，最后等于 0，所以还要加回一次。</p></div>
+  <p><strong>快算。</strong>已知 \(P(A)=0.5,\ P(B)=0.4,\ P(AB)=0.1\)，则</p>
+  \[
+  P(A\cup B)=0.5+0.4-0.1=0.8,\qquad P(A-B)=0.5-0.1=0.4,
+  \]
+  \[
+  P(\bar A\bar B)=1-P(A\cup B)=0.2.
+  \]
+  <p>最后一步用到了德摩根律 \(\bar A\bar B=\overline{A\cup B}\)。</p>
+</section>
+
+<section class="lesson-section" id="s1-3">
+  <div class="section-head"><span class="section-no">1.3</span><h2>古典概型：会数，才会算</h2></div>
+  <p>若样本空间只有有限个样本点，而且每个样本点出现的可能性相同，则</p>
+  \[
+  P(A)=\frac{|A|}{|\Omega|}=\frac{A\text{ 包含的样本点数}}{\Omega\text{ 中样本点总数}}.
+  \]
+  <p><strong>两个条件缺一不可：有限、等可能。</strong>“等可能”要看试验的物理机制，不能看结果名称的个数。</p>
+  <div class="callout key"><strong>计数工具箱</strong>
+    <ul>
+      <li><strong>乘法原理：</strong>做一件事分 \(k\) 步，第 \(i\) 步有 \(m_i\) 种方法，共 \(m_1m_2\cdots m_k\) 种。</li>
+      <li><strong>排列（有序、不重复）：</strong>\(A_n^k=n(n-1)\cdots(n-k+1)=\dfrac{n!}{(n-k)!}\)。</li>
+      <li><strong>组合（无序、不重复）：</strong>\(C_n^k=\dfrac{A_n^k}{k!}=\dfrac{n!}{k!(n-k)!}\)。</li>
+      <li><strong>可重复排列：</strong>\(n\) 个位置，每个有 \(m\) 种选择，共 \(m^n\) 种。</li>
+      <li><strong>平均分组除法：</strong>把 \(n\) 个不同元素平均分成 \(m\) 组（组无编号），方法数为 \(\dfrac{n!}{(k!)^m m!}\)，其中每组 \(k\) 个。除以 \(m!\) 是因为组的顺序被重复数了。</li>
+    </ul>
+  </div>
+  <p>判断用排列还是组合，只问一句：<strong>交换顺序算不算新结果？</strong>算，就用排列；不算，就用组合。抽球、抽签、抽产品时，把每个个体看成不同的，再统一用“有序”或统一用“无序”计数，分子分母口径必须一致。</p>
+</section>
+
+<section class="lesson-section" id="s1-4">
+  <div class="section-head"><span class="section-no">1.4</span><h2>几何概型：把概率变成面积</h2></div>
+  <p>若样本空间是一个可度量的区域 \(G\)（长度、面积或体积），样本点均匀落在这个区域里，事件 \(A\) 对应子区域 \(g\)，则</p>
+  \[
+  P(A)=\frac{g\text{ 的度量}}{G\text{ 的度量}}.
+  \]
+  <p>这类题的唯一要诀：<strong>先画图，再列不等式，最后算面积</strong>。没有画图就直接列式，十个有九个会漏区域或把上下限写错。</p>
+  <div class="callout tip"><strong>会面问题怎么建模？</strong><p>甲、乙都在 0 到 1 小时内到达，样本空间是单位正方形 \(0\le x,y\le1\)，面积为 1。两人能见面当且仅当到达时刻之差不超过等候时间，即 \(|x-y|\le t\)。把 \(y=x-t\) 与 \(y=x+t\) 两条直线画进正方形，夹在两条线之间的带状区域就是有利区域。</p></div>
+</section>
+
+<section class="lesson-section" id="s1-5">
+  <div class="section-head"><span class="section-no">1.5</span><h2>条件概率、乘法、全概率与贝叶斯</h2></div>
+  <p><strong>条件概率：</strong>在“\(B\) 已发生”的前提下，\(A\) 发生的概率是</p>
+  \[
+  P(A\mid B)=\frac{P(AB)}{P(B)}\quad(P(B)>0).
+  \]
+  <p>它的几何意义是：把样本空间从 \(\Omega\) 压缩到 \(B\)，再问 \(AB\) 占 \(B\) 的多少。分母永远是条件事件。</p>
+  <p><strong>乘法公式：</strong></p>
+  \[
+  P(AB)=P(B)P(A\mid B)=P(A)P(B\mid A).
+  \]
+  <p>三个事件时 \(P(ABC)=P(A)P(B\mid A)P(C\mid AB)\)；一般地，\(P(A_1\cdots A_n)=P(A_1)P(A_2\mid A_1)\cdots P(A_n\mid A_1\cdots A_{n-1})\)。</p>
+  <div class="callout key"><strong>全概率公式</strong>
+    <p>设 \(B_1,\ldots,B_n\) 两两互斥，且 \(B_1\cup\cdots\cup B_n=\Omega\)（完备事件组），则</p>
+    \[
+    P(A)=\sum_{i=1}^n P(B_i)P(A\mid B_i).
+    \]
+    <p>一句话：“先按原因分类，再把每类贡献加权相加。”</p>
+  </div>
+  <div class="callout key"><strong>贝叶斯公式</strong>
+    <p>条件同上，且 \(P(A)>0\)，则</p>
+    \[
+    P(B_j\mid A)=\frac{P(B_j)P(A\mid B_j)}{\sum_{i=1}^n P(B_i)P(A\mid B_i)}.
+    \]
+    <p>一句话：“已知结果，反推是哪条原因。”分母是结果 \(A\) 的总概率，分子只取你要的那一条原因。</p>
+  </div>
+  <p><strong>大题四步法：</strong>①设原因 \(B_i\) 与结果 \(A\)，检验互斥且完备；②把 \(P(B_i)\) 与 \(P(A\mid B_i)\) 列成表；③用全概率算 \(P(A)\)；④用贝叶斯时，分子只取目标那一项，分母抄第③步的结果。</p>
+</section>
+
+<section class="lesson-section" id="s1-6">
+  <div class="section-head"><span class="section-no">1.6</span><h2>独立性、伯努利概型与系统可靠度</h2></div>
+  <p>若 \(P(AB)=P(A)P(B)\)，称 \(A,B\) <strong>相互独立</strong>。当 \(P(A)>0\) 时，它等价于 \(P(B\mid A)=P(B)\)：知道 \(A\) 发生不改变 \(B\) 的概率。</p>
+  <p>若 \(A,B\) 独立，则 \(\bar A\) 与 \(B\)、\(A\) 与 \(\bar B\)、\(\bar A\) 与 \(\bar B\) 也都独立。多个事件<strong>相互独立</strong>要求任意 \(k\) 个事件的交集概率都等于各自概率的乘积；只验证两两独立不等于相互独立。</p>
+  <div class="callout warn"><strong>互斥与独立不是一回事。</strong><p>互斥是 \(AB=\varnothing\)：一旦 \(A\) 发生，\(B\) 就绝不可能发生；独立是 \(P(AB)=P(A)P(B)\)：一个发生不改变另一个的概率。若 \(P(A)>0,P(B)>0\) 且互斥，则 \(P(AB)=0\ne P(A)P(B)\)，所以它们不独立。</p></div>
+  <p><strong>\(n\) 重伯努利试验：</strong>每次只有成功/失败，成功概率恒为 \(p\)，各次独立。\(n\) 次中恰有 \(k\) 次成功的概率为</p>
+  \[
+  P(X=k)=C_n^k p^k(1-p)^{n-k},\quad k=0,1,\ldots,n.
+  \]
+  <p>“至少一次成功”优先写成 \(1-P(\text{一次也不成功})=1-(1-p)^n\)。</p>
+  <p><strong>系统可靠度：</strong>若各元件独立、每个正常概率为 \(r\)，串联系统要求全部正常，可靠度 \(r^n\)；并联系统要求至少一个正常，可靠度 \(1-(1-r)^n\)。</p>
+</section>
+
+<section class="content-card examples-card">
+  <span class="card-kicker">典型例题 · 先自己做，再看步骤</span>
+  <h2>例题精讲</h2>
+  <details class="example"><summary><span>例 1-1 抽签真的公平吗？</span><span class="tag">全概率 · 不放回</span></summary>
+    <div class="example-body"><p class="prompt">袋中有 3 个白球、2 个黑球，不放回地依次取 2 个球。求：（1）第二次取到白球的概率；（2）两次都取到白球的概率；（3）第二次才首次取到白球的概率。</p>
+    <p class="hint"><strong>先想：</strong>设 \(A_i\) 表示“第 \(i\) 次取到白球”。第一次的结果是导致第二次结果的两条“路径”。</p>
+    <ol><li>第二次取到白球分两种情况：第一次白、第二次白；第一次黑、第二次白。</li><li>由全概率公式：\(P(A_2)=\frac35\cdot\frac24+\frac25\cdot\frac34=\frac6{20}+\frac6{20}=\frac35\)。</li><li>两次都白：\(P(A_1A_2)=\frac35\cdot\frac24=\frac3{10}\)。</li><li>第二次才首次白：第一次黑、第二次白，\(P(\bar A_1A_2)=\frac25\cdot\frac34=\frac3{10}\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）\(\frac35\)；（2）\(\frac3{10}\)；（3）\(\frac3{10}\)。第二次取到白球的概率与第一次相同，这就是抽签公平性。</p></div>
+  </details>
+  <details class="example"><summary><span>例 1-2 相邻问题：捆绑法与插空法</span><span class="tag">古典概型 · 排列</span></summary>
+    <div class="example-body"><p class="prompt">6 名同学随机排成一排照相。求：（1）甲、乙相邻的概率；（2）甲、乙不相邻的概率；（3）甲在乙左边的概率。</p>
+    <p class="hint"><strong>先想：</strong>总排法是 \(6!\)。相邻就把甲乙捆成一个“大块”，注意内部还有顺序。</p>
+    <ol><li>相邻：把甲乙看成 1 个大块，与其余 4 人共 5 个单位排列，内部有 \(2!\) 种，所以有利排法 \(2!\times5!\)。</li><li>\(P(\text{相邻})=\frac{2!\,5!}{6!}=\frac13\)。</li><li>不相邻：\(1-\frac13=\frac23\)。也可用插空法：其余 4 人排好形成 5 个空，甲乙选两个空排列，得 \(\frac{A_5^2\cdot4!}{6!}=\frac23\)。</li><li>甲在乙左边：由左右对称，甲在左、甲在右各占一半，概率 \(P=\frac12\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）\(\frac13\)；（2）\(\frac23\)；（3）\(\frac12\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 1-3 “至少一个白球”：先算反面</span><span class="tag">对立事件</span></summary>
+    <div class="example-body"><p class="prompt">袋中有 4 个白球、6 个黑球，任取 3 个。求至少取到 1 个白球的概率。</p>
+    <p class="hint"><strong>先想：</strong>“至少 1 白”的反面是“全是黑球”，只有一种情况。</p>
+    <ol><li>总取法：\(C_{10}^3=120\)。</li><li>全黑取法：\(C_6^3=20\)。</li><li>\(P(\text{至少 1 白})=1-P(\text{全黑})=1-\frac{20}{120}=\frac56\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(\frac56\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 1-4 会面问题：两条直线之间的区域</span><span class="tag">几何概型</span></summary>
+    <div class="example-body"><p class="prompt">甲、乙约定在 0 到 1 小时内某时刻到达某地，先到者等候 15 分钟就离开。假设两人到达时刻相互独立且都在区间上均匀分布，求两人能会面的概率。</p>
+    <p class="hint"><strong>先想：</strong>设到达时刻为 \(X,Y\)。样本空间是单位正方形，能会面就是 \(|X-Y|\le\frac14\)。</p>
+    <ol><li>15 分钟 \(=0.25=\frac14\) 小时。样本空间面积 \(=1\)。</li><li>不能会面的区域是两个直角三角形：\(Y-X>\frac14\) 与 \(X-Y>\frac14\)。每个直角边长为 \(1-\frac14=\frac34\)，面积各为 \(\frac12\cdot(\frac34)^2=\frac9{32}\)。</li><li>不能会面的总概率 \(=2\times\frac9{32}=\frac9{16}\)。</li><li>能会面的概率 \(=1-\frac9{16}=\frac7{16}\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(\frac7{16}=43.75\%\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 1-5 三个车间的次品溯源</span><span class="tag">全概率 + 贝叶斯</span></summary>
+    <div class="example-body"><p class="prompt">某厂三个车间生产同一种零件，产量分别占 25%、35%、40%，次品率分别为 5%、4%、2%。（1）任取一件，求它是次品的概率；（2）已知取到的是次品，求它来自第三车间的概率。</p>
+    <p class="hint"><strong>先想：</strong>设 \(B_i\) 表示“来自第 \(i\) 车间”，\(A\) 表示“取到次品”。先检查三个 \(B_i\) 互斥且并起来是整个样本空间。</p>
+    <ol><li>已知 \(P(B_1)=0.25,P(B_2)=0.35,P(B_3)=0.40\)；\(P(A\mid B_1)=0.05,P(A\mid B_2)=0.04,P(A\mid B_3)=0.02\)。</li><li>全概率：\(P(A)=0.25\times0.05+0.35\times0.04+0.40\times0.02=0.0345=3.45\%\)。</li><li>贝叶斯：\(P(B_3\mid A)=\frac{0.40\times0.02}{0.0345}=\frac{0.008}{0.0345}\approx0.2319\)。</li><li>注意分母是全部次品的概率 0.0345，而不是 0.40 或 0.02。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）\(3.45\%\)；（2）约 \(23.19\%\)。第三车间产量占比最高，但次品率最低，所以在次品中的份额反而较低。</p></div>
+  </details>
+  <details class="example"><summary><span>例 1-6 一次阳性不等于“九成患病”</span><span class="tag">贝叶斯 · 反直觉</span></summary>
+    <div class="example-body"><p class="prompt">某病在人群中的患病率为 0.5%。检测对患病者的阳性率为 99%，对健康者的假阳性率为 5%。（1）任选一人检测为阳性，求他确实患病的概率；（2）若首次阳性者复检仍为阳性（两次检测独立），求他患病的概率。</p>
+    <p class="hint"><strong>先想：</strong>设 \(D\) 为患病，\(+\) 为阳性。注意健康人基数很大，假阳性人数不能忽略。</p>
+    <ol><li>\(P(D)=0.005,P(\bar D)=0.995,P(+\mid D)=0.99,P(+\mid\bar D)=0.05\)。</li><li>\(P(+)=0.005\times0.99+0.995\times0.05=0.00495+0.04975=0.0547\)。</li><li>\(P(D\mid +)=\frac{0.00495}{0.0547}\approx0.0905=9.05\%\)。</li><li>第二次阳性：把第一次的后验 \(0.0905\) 当作新的先验。\(P(D\mid ++)=\frac{0.0905\times0.99}{0.0905\times0.99+0.9095\times0.05}\approx0.6633\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）约 \(9.05\%\)；（2）约 \(66.3\%\)。检测很准但单次阳性仍可能被大量假阳性“淹没”；第二次阳性才把证据叠加起来。</p></div>
+  </details>
+  <details class="example"><summary><span>例 1-7 两两独立，却不相互独立</span><span class="tag">独立性 · 反例</span></summary>
+    <div class="example-body"><p class="prompt">掷两枚均匀硬币。记 \(A=\)“第一枚正面”，\(B=\)“第二枚正面”，\(C=\)“两枚结果相同”。判断 \(A,B,C\) 是否两两独立、是否相互独立。</p>
+    <p class="hint"><strong>先想：</strong>样本空间有 4 个等可能结果。先分别算三个事件的概率和两两交集的概率。</p>
+    <ol><li>\(P(A)=P(B)=P(C)=\frac12\)。</li><li>\(P(AB)=P(\text{正正})=\frac14=P(A)P(B)\)；同理 \(P(AC)=\frac14\)、\(P(BC)=\frac14\)，所以两两独立。</li><li>但 \(ABC=\{\text{正正}\}\)，\(P(ABC)=\frac14\)，而 \(P(A)P(B)P(C)=\frac18\)。</li><li>\(\frac14\ne\frac18\)，所以三个事件不相互独立。</li></ol>
+    <p class="answer"><strong>答案：</strong>两两独立成立，相互独立不成立。</p></div>
+  </details>
+  <details class="example"><summary><span>例 1-8 射手至少命中两次</span><span class="tag">伯努利概型</span></summary>
+    <div class="example-body"><p class="prompt">某射手每次命中率 0.6，独立射击 5 次。求：（1）恰有 3 次命中的概率；（2）至少命中 2 次的概率；（3）命中次数在 3 到 4 次之间的概率。</p>
+    <p class="hint"><strong>先想：</strong>设命中次数 \(X\sim B(5,0.6)\)。第（2）问的反面只有 0 次和 1 次两种。</p>
+    <ol><li>（1）\(P(X=3)=C_5^3(0.6)^3(0.4)^2=10\times0.216\times0.16=0.3456\)。</li><li>（2）\(P(X=0)=(0.4)^5=0.01024\)，\(P(X=1)=5\times0.6\times(0.4)^4=0.0768\)。</li><li>\(P(X\ge2)=1-0.01024-0.0768=0.91296\)。</li><li>（3）\(P(X=4)=5\times(0.6)^4\times0.4=0.2592\)，所以 \(P(3\le X\le4)=0.3456+0.2592=0.6048\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>（1）0.3456；（2）0.91296；（3）0.6048。</p></div>
+  </details>
+</section>
+
+<section class="content-card pitfalls-card">
+  <span class="card-kicker">易错诊所 · 把“我以为”改成“我知道”</span>
+  <h2>本章易错点</h2>
+  <div class="pitfall"><h3>1. 互斥 ≠ 独立</h3><p><span class="wrong">错：</span>“不能同时发生，就是互不影响，所以互斥就是独立。”</p><p><span class="why">为什么错：</span>互斥表示 \(AB=\varnothing\)；独立表示 \(P(AB)=P(A)P(B)\)。当 \(P(A),P(B)>0\) 时，互斥反而意味着 \(P(AB)=0\)，不独立。</p><p><span class="right">正确做法：</span>先看题目问的是“能不能同时发生”，还是“一个发生是否改变另一个的概率”。若 \(P(A),P(B)>0\) 且互斥，直接判不独立。</p></div>
+  <div class="pitfall"><h3>2. 条件概率的分母写反</h3><p><span class="wrong">错：</span>求 \(P(A\mid B)\) 时写成 \(\frac{P(AB)}{P(A)}\)，或直接写成 \(P(AB)\)。</p><p><span class="why">为什么错：</span>条件概率是把样本空间缩到条件事件 \(B\) 上，分母必须是 \(P(B)\)。</p><p><span class="right">正确做法：</span>先读成“已知 \(B\)，求 \(A\)”；已知的那个事件进分母：\(P(A\mid B)=\frac{P(AB)}{P(B)}\)。</p></div>
+  <div class="pitfall"><h3>3. 把 \(P(A\mid B)\) 当成 \(P(AB)\)</h3><p><span class="wrong">错：</span>“已知阳性，患病概率”写成 \(P(\text{阳性且患病})\)。</p><p><span class="why">为什么错：</span>条件概率是比率，联合概率是同一事件的一部分；二者相差一个分母 \(P(B)\)。</p><p><span class="right">正确做法：</span>关系式 \(P(AB)=P(B)P(A\mid B)\)。全概率公式里乘的正是这一步。</p></div>
+  <div class="pitfall"><h3>4. 全概率公式漏检完备事件组</h3><p><span class="wrong">错：</span>看到“三个车间”就直接套全概率，不验证 \(B_1,B_2,B_3\) 是否两两互斥且并起来是整个样本空间。</p><p><span class="why">为什么错：</span>若还漏掉一个来源，总概率会偏小，后面的贝叶斯结果也会跟着错。</p><p><span class="right">正确做法：</span>答题时明确写“\(B_i\) 两两互斥且并为 \(\Omega\)，由全概率公式得……”。这既是过程分，也是自查。</p></div>
+  <div class="pitfall"><h3>5. 贝叶斯分子写成整个分母</h3><p><span class="wrong">错：</span>把分子写成 \(\sum_i P(B_i)P(A\mid B_i)\)。</p><p><span class="why">为什么错：</span>分子只取“目标原因导致结果”的那一条路径；全部求和等于分母，结果会恒等于 1。</p><p><span class="right">正确做法：</span>先写 \(P(B_j\mid A)=\frac{P(B_j)P(A\mid B_j)}{P(A)}\)，再把分母用全概率展开。</p></div>
+  <div class="pitfall"><h3>6. 古典概型分子分母口径不一致</h3><p><span class="wrong">错：</span>分母用组合数，分子却用排列数；或把颜色当等可能样本点。</p><p><span class="why">为什么错：</span>“两白”“一白一黑”按颜色分类并不等可能；排列与组合是两套计数口径。</p><p><span class="right">正确做法：</span>把球、产品、人视为不同个体；分子分母都按“有序”或都按“无序”计数。算完检查概率是否在 0 到 1 之间。</p></div>
+  <div class="pitfall"><h3>7. “至少”正面硬算漏项</h3><p><span class="wrong">错：</span>把“至少一个”拆成恰好一个、恰好两个……逐项相加，算到一半漏项。</p><p><span class="why">为什么错：</span>正面情况多且可能重叠；对立事件通常只有“一个都没有”这种单一情况。</p><p><span class="right">正确做法：</span>先写 \(P(\text{至少一个})=1-P(\text{一个都没有})\)，再用独立性或乘法公式。</p></div>
+</section>
+
+<section class="content-card formula-card">
+  <span class="card-kicker">公式速记 · 遮住右边自测</span>
+  <h2>本章必背公式</h2>
+  <div class="formula-list">
+    <div><span>补集</span>\[P(\bar A)=1-P(A)\]</div>
+    <div><span>两事件加法</span>\[P(A\cup B)=P(A)+P(B)-P(AB)\]</div>
+    <div><span>减法</span>\[P(A-B)=P(A)-P(AB)\]</div>
+    <div><span>条件概率</span>\[P(A\mid B)=\frac{P(AB)}{P(B)}\]</div>
+    <div><span>乘法公式</span>\[P(AB)=P(B)P(A\mid B)\]</div>
+    <div><span>全概率公式</span>\[P(A)=\sum_{i=1}^n P(B_i)P(A\mid B_i)\]</div>
+    <div><span>贝叶斯公式</span>\[P(B_j\mid A)=\frac{P(B_j)P(A\mid B_j)}{P(A)}\]</div>
+    <div><span>独立与伯努利</span>\[P(AB)=P(A)P(B),\qquad P(X=k)=C_n^k p^k(1-p)^{n-k}\]</div>
+  </div>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">30 秒自测 · 点选项立刻看反馈</span>
+  <h2>本章小测</h2>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">1. 已知 \(P(A)=0.3,\ P(B)=0.5\)，且 \(A,B\) 互斥，则 \(P(A\cup B)\) 等于多少？</p>
+    <div class="quiz-options"><button data-choice="A">A. 0.15</button><button data-choice="B">B. 0.65</button><button data-choice="C">C. 0.8</button><button data-choice="D">D. 1</button></div>
+    <p class="quiz-feedback" hidden>互斥时 \(P(AB)=0\)，所以 \(P(A\cup B)=0.3+0.5=0.8\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">2. 已知 \(P(A)=0.6,\ P(B)=0.5,\ P(A\cup B)=0.8\)，则 \(P(AB)\) 等于多少？</p>
+    <div class="quiz-options"><button data-choice="A">A. 0.1</button><button data-choice="B">B. 0.2</button><button data-choice="C">C. 0.3</button><button data-choice="D">D. 0.4</button></div>
+    <p class="quiz-feedback" hidden>由加法公式 \(P(AB)=P(A)+P(B)-P(A\cup B)=0.6+0.5-0.8=0.3\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">3. 从 3 白 2 黑共 5 个球中不放回取 2 个，两次都取到白球的概率是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(\frac35\)</button><button data-choice="B">B. \(\frac3{10}\)</button><button data-choice="C">C. \(\frac6{25}\)</button><button data-choice="D">D. \(\frac12\)</button></div>
+    <p class="quiz-feedback" hidden>\(\frac35\times\frac24=\frac3{10}\)。第二次取白球的概率仍是 \(\frac35\)，但两次都白要连乘。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">4. 若 \(P(A)=0.4,\ P(B)=0.5,\ P(AB)=0.2\)，则 \(A,B\) 的关系是？</p>
+    <div class="quiz-options"><button data-choice="A">A. 互斥但不独立</button><button data-choice="B">B. 独立但不互斥</button><button data-choice="C">C. 既独立又互斥</button><button data-choice="D">D. 既不独立也不互斥</button></div>
+    <p class="quiz-feedback" hidden>\(P(A)P(B)=0.4\times0.5=0.2=P(AB)\)，所以独立；\(P(AB)=0.2>0\)，不是互斥。</p>
+  </div>
+</section>
+<div class="chapter-finish"><button class="btn primary" type="button" data-complete-chapter="1" aria-pressed="false">标记本章已学完</button><span class="finish-hint">学完一遍后再点，进度只保存在当前浏览器。</span></div>
+<nav class="chapter-nav" aria-label="章节导航"><a class="prev" href="basics.html"><small>← 回到先修</small><strong>零基础先修</strong></a><a class="next" href="chapter-2.html"><small>下一章 →</small><strong>一维随机变量及其分布</strong></a></nav>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="active" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>原讲义逐页阅读 · 概率论与数理统计</title>
+<meta name="description" content="99页《概率论与数理统计讲义》原页逐页阅读，可按章节跳转、缩放和键盘翻页。">
+<meta property="og:title" content="原讲义逐页阅读 · 概率论与数理统计">
+<meta property="og:description" content="99页《概率论与数理统计讲义》原页逐页阅读，可按章节跳转、缩放和键盘翻页。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/lecture.css">
+</head>
+<body class="lecture-body">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link active " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="lecture-intro">
+  <div class="eyebrow">ORIGINAL LECTURE · 99 PAGES</div>
+  <h1>原讲义逐页阅读</h1>
+  <p class="chapter-sub">所有原题、原图、公式和易错点都在这里</p>
+  <p class="lead">精讲页用来理解，原讲义页用来核对。点击“跳到章节”可以直接到九章或附录；手机上可以双指放大，也可以用下方“放大”按钮后左右滑动阅读。</p>
+</section>
+
+<section class="lecture-toolbar" aria-label="阅读控制">
+  <div class="lecture-row">
+    <button class="btn small primary" id="prev-page" type="button">← 上一页</button>
+    <label class="page-indicator" for="page-input">第 <input id="page-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="页码"> / 99 页</label>
+    <button class="btn small primary" id="next-page" type="button">下一页 →</button>
+  </div>
+  <div class="lecture-row lecture-row-secondary">
+    <label class="jump-label" for="chapter-jump">跳到章节</label>
+    <select id="chapter-jump">
+      <option value="1">封面与使用说明（P1–3）</option>
+      <option value="4">第 1 章 随机事件与概率（P4–17）</option>
+      <option value="18">第 2 章 一维随机变量（P18–29）</option>
+      <option value="30">第 3 章 多维随机变量（P30–41）</option>
+      <option value="42">第 4 章 数字特征（P42–50）</option>
+      <option value="51">第 5 章 大数定律与中心极限定理（P51–56）</option>
+      <option value="57">第 6 章 样本及抽样分布（P57–64）</option>
+      <option value="65">第 7 章 参数估计（P65–75）</option>
+      <option value="76">第 8 章 假设检验（P76–85）</option>
+      <option value="86">第 9 章 方差分析与回归（P86–91）</option>
+      <option value="92">附录 A 公式速查（P92–94）</option>
+      <option value="95">附录 B 分位数表（P95–97）</option>
+      <option value="98">附录 C 72 小时路线（P98–99）</option>
+    </select>
+    <div class="zoom-controls" role="group" aria-label="缩放">
+      <button type="button" id="zoom-out" aria-label="缩小">−</button>
+      <span id="zoom-label">100%</span>
+      <button type="button" id="zoom-in" aria-label="放大">＋</button>
+      <button type="button" id="zoom-fit" class="btn small ghost">适合屏幕</button>
+    </div>
+  </div>
+  <div class="lecture-row lecture-row-tools">
+    <button class="btn small ghost" id="resume-read" type="button" hidden>回到上次阅读</button>
+    <a class="small-link" href="assets/probability-lecture.pdf" target="_blank" rel="noopener">下载原 PDF</a>
+    <span class="lecture-tip">小提示：点页码可直接输入跳转；电脑可用 ← → 翻页。</span>
+  </div>
+</section>
+
+<section class="lecture-viewer" id="lecture-viewer" aria-label="原讲义页面">
+  <div class="lecture-page-wrap" id="page-wrap">
+    <img id="lecture-image" src="assets/pages/page-001.webp" width="1275" height="1650" alt="原讲义第 1 页，共 99 页" decoding="async">
+  </div>
+</section>
+
+<div class="lecture-bottom">
+  <button class="btn small" id="prev-page-bottom" type="button">← 上一页</button>
+  <span id="page-caption" aria-live="polite">第 1 页 · 封面</span>
+  <button class="btn small" id="next-page-bottom" type="button">下一页 →</button>
+</div>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="active" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="assets/lecture.js" defer></script>
+</body>
+</html>

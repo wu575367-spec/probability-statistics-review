@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>零基础先修 · 10 分钟补齐符号</title>
+<meta name="description" content="概率论与数理统计零基础先修：集合与事件、求和与积分、阶乘与组合、随机变量、希腊字母和查表记号。">
+<meta property="og:title" content="零基础先修 · 10 分钟补齐符号">
+<meta property="og:description" content="概率论与数理统计零基础先修：集合与事件、求和与积分、阶乘与组合、随机变量、希腊字母和查表记号。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="basics-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link active " href="index.html">首页</a><a class="nav-link " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero basics-hero">
+  <div class="eyebrow">ZERO-BASE · 10 分钟先修</div>
+  <h1>零基础先修：只补真正会用到的数学</h1>
+  <p class="chapter-sub">不用回去翻完整的高中课本</p>
+  <p class="lead">概率论的门槛不是计算量，而是符号语言。下面六件小事，每一件都配一个能看懂的说明；遇到不认识的记号，随时回来查。</p>
+</section>
+
+<section class="lesson-section" id="set">
+  <div class="section-head"><span class="section-no">01</span><h2>集合、事件与区间</h2></div>
+  <p>把一次试验所有可能的结果装进一个集合，叫<strong>样本空间</strong> \(\Omega\)。一个<strong>事件</strong> \(A\) 就是 \(\Omega\) 的子集。例如掷骰子：\(\Omega=\{1,2,3,4,5,6\}\)，事件“点数是偶数”就是 \(A=\{2,4,6\}\)。</p>
+  <div class="table-wrap"><table><thead><tr><th>记号</th><th>读法</th><th>例子</th></tr></thead><tbody>
+    <tr><td>\(\omega\in A\)</td><td>\(\omega\) 属于 \(A\)</td><td>结果 2 在偶数集合里</td></tr>
+    <tr><td>\(A\subseteq B\)</td><td>\(A\) 是 \(B\) 的子集</td><td>“掷出 2”包含于“掷出偶数”</td></tr>
+    <tr><td>\(A\cup B\)</td><td>并集：至少一个发生</td><td>偶数或大于 4</td></tr>
+    <tr><td>\(A\cap B\) 或 \(AB\)</td><td>交集：同时发生</td><td>既是偶数又大于 4，即 \(\{6\}\)</td></tr>
+    <tr><td>\(\bar A\) 或 \(A^c\)</td><td>补集：\(A\) 不发生</td><td>不是偶数，即 \(\{1,3,5\}\)</td></tr>
+    <tr><td>\(\varnothing\)</td><td>空集：不可能事件</td><td>“掷出 7”</td></tr>
+  </tbody></table></div>
+  <div class="callout key"><strong>区间记号</strong><p>\(a<x\le b\) 表示“比 \(a\) 大且不超过 \(b\)”。小括号 \((a,b)\) 不含端点，方括号 \([a,b]\) 含端点。概率题里“不超过 \(x\)”就是 \(X\le x\)；分布函数 \(F(x)=P(X\le x)\) 的右端点是闭的，所以分布函数右连续。</p></div>
+</section>
+
+<section class="lesson-section" id="sum">
+  <div class="section-head"><span class="section-no">02</span><h2>求和 Σ、连乘 Π 与积分 ∫</h2></div>
+  <p>\(\sum\) 是“把一串数加起来”。例如 \(\sum_{i=1}^3x_i=x_1+x_2+x_3\)。\(\prod\) 是“把一串数乘起来”。它们只是把长式子写短的记号。</p>
+  <p>概率里两种基本运算：</p>
+  \[
+  E(X)=\sum_i x_ip_i\quad(\text{离散：取值 × 概率，再相加}),
+  \]
+  \[
+  E(X)=\int_{-\infty}^{+\infty}xf(x)\,dx\quad(\text{连续：把求和换成积分}).
+  \]
+  <p><strong>积分先这样理解：</strong>“函数曲线下的面积”。例如 \(\int_0^1 x\,dx=\frac12\)，因为直线 \(y=x\) 下方是底 1、高 1 的直角三角形；\(\int_0^2x^2dx=\frac83\)，用幂函数公式 \(\int x^n dx=\frac{x^{n+1}}{n+1}\)。</p>
+  <div class="callout tip"><strong>概率密度不是概率。</strong><p>连续型随机变量的概率等于密度曲线下的面积：\(P(a<X\le b)=\int_a^bf(x)dx\)。整条曲线下的面积必须等于 1。单个点没有面积，所以连续型随机变量取某一点的概率为 0。</p></div>
+</section>
+
+<section class="lesson-section" id="count">
+  <div class="section-head"><span class="section-no">03</span><h2>阶乘、排列与组合</h2></div>
+  <p><strong>阶乘：</strong>\(n!=n(n-1)\cdots2\cdot1\)，并约定 \(0!=1\)。例如 \(5!=120\)。</p>
+  <p><strong>排列（有序、不重复）：</strong>从 \(n\) 个不同元素中取 \(k\) 个排成一列，</p>
+  \[
+  A_n^k=\frac{n!}{(n-k)!}=n(n-1)\cdots(n-k+1).
+  \]
+  <p><strong>组合（无序、不重复）：</strong>从 \(n\) 个不同元素中取 \(k\) 个，不考虑顺序，</p>
+  \[
+  C_n^k=\frac{n!}{k!(n-k)!}=\frac{A_n^k}{k!}.
+  \]
+  <p>例：从 5 个人中选 2 人当正、副班长，有顺序，是 \(A_5^2=20\) 种；选 2 人一起打扫卫生，无顺序，是 \(C_5^2=10\) 种。做古典概型题，分子分母要么都用排列，要么都用组合。</p>
+</section>
+
+<section class="lesson-section" id="rv">
+  <div class="section-head"><span class="section-no">04</span><h2>随机变量、分布律与密度</h2></div>
+  <p>随机变量 \(X\) 是一个“给试验结果贴数字”的函数。它不是“随便变的数”，而是：试验前不知道取哪个值，但每个值出现的概率是确定的。</p>
+  <ul>
+    <li><strong>离散型：</strong>取值能一个个列出，用分布律 \(P(X=x_i)=p_i\) 描述，\(\sum p_i=1\)。例：掷骰子点数。</li>
+    <li><strong>连续型：</strong>取值充满区间，用概率密度 \(f(x)\) 描述，曲线下面积为 1，区间概率是面积。例：等车时间。</li>
+    <li><strong>分布函数：</strong>\(F(x)=P(X\le x)\)，两类都能用，像累计概率账户。</li>
+  </ul>
+</section>
+
+<section class="lesson-section" id="greek">
+  <div class="section-head"><span class="section-no">05</span><h2>希腊字母与查表记号</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>记号</th><th>怎么读</th><th>在本书里表示什么</th></tr></thead><tbody>
+    <tr><td>\(\mu\)</td><td>mu</td><td>总体均值（期望）</td></tr>
+    <tr><td>\(\sigma\)</td><td>sigma</td><td>标准差；\(\sigma^2\) 是方差</td></tr>
+    <tr><td>\(\lambda\)</td><td>lambda</td><td>泊松分布的均值；指数分布的速率</td></tr>
+    <tr><td>\(\alpha\)</td><td>alpha</td><td>显著性水平；也用于分位数下标</td></tr>
+    <tr><td>\(\beta\)</td><td>beta</td><td>第二类错误概率；回归斜率</td></tr>
+    <tr><td>\(\rho\)</td><td>rho</td><td>相关系数</td></tr>
+    <tr><td>\(\Phi(x)\)</td><td>Phi</td><td>标准正态分布的分布函数：\(P(Z\le x)\)</td></tr>
+    <tr><td>\(z_\alpha\)</td><td>z-alpha</td><td>标准正态<strong>上侧</strong> \(\alpha\) 分位：右侧面积 \(\alpha\)</td></tr>
+  </tbody></table></div>
+  <p>例如 \(z_{0.05}=1.645\)，因为标准正态曲线在 1.645 右边的面积约为 0.05；由对称性，左边面积也是 0.05，中间面积是 0.90。若求 95% 双侧区间，每侧留 \(\alpha/2=0.025\)，用 \(z_{0.025}=1.96\)。</p>
+  <div class="callout warn"><strong>容易混的两个“第二个参数”。</strong><p>正态分布 \(N(\mu,\sigma^2)\) 的第二个参数是<strong>方差</strong>；而卡方分布 \(\chi^2(n)\)、\(t(n)\)、\(F(n_1,n_2)\) 括号里的数是<strong>自由度</strong>，不是方差。看到 \(N(10,4)\)，标准差是 2；看到 \(\chi^2(4)\)，自由度是 4。</p></div>
+</section>
+
+<section class="lesson-section" id="workflow">
+  <div class="section-head"><span class="section-no">06</span><h2>一道概率题的标准动作</h2></div>
+  <ol class="big-steps">
+    <li><strong>读题，圈动词：</strong>“至少”“恰好”“已知”“相互独立”“不放回”分别决定后面用什么工具。</li>
+    <li><strong>设事件：</strong>用字母表示题目里的话，例如 \(A_i=\)“第 \(i\) 次取到白球”。</li>
+    <li><strong>认模型：</strong>古典概型？条件概率？全概率？二项？正态？先判断，再写公式。</li>
+    <li><strong>写公式名：</strong>“由全概率公式得”“由定理 6.3 得”。过程分往往在这里。</li>
+    <li><strong>代条件、算结果：</strong>每一步写清分母、范围、单位。</li>
+    <li><strong>回头检查：</strong>概率是否在 0 到 1；密度积分是否为 1；区间左小右大；结论有没有把“不能拒绝”说成“接受”。</li>
+  </ol>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">先修小测</span>
+  <h2>能答对这 3 题，就可以开始第 1 章</h2>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">1. 从 5 个人中选 2 人当正、副班长，有多少种选法？</p>
+    <div class="quiz-options"><button data-choice="A">A. 10</button><button data-choice="B">B. 20</button><button data-choice="C">C. 25</button><button data-choice="D">D. 120</button></div>
+    <p class="quiz-feedback" hidden>正、副班长有顺序：\(A_5^2=5\times4=20\)。若无序选 2 人，才是 \(C_5^2=10\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">2. 标准正态分布中，右侧面积为 0.025 的分位数是？</p>
+    <div class="quiz-options"><button data-choice="A">A. 1.645</button><button data-choice="B">B. 1.96</button><button data-choice="C">C. 2.326</button><button data-choice="D">D. 2.576</button></div>
+    <p class="quiz-feedback" hidden>记“下标 = 右侧尾巴面积”：\(z_{0.025}=1.96\)。1.645 对应右侧 0.05，2.326 对应 0.01。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="D">
+    <p class="quiz-q">3. 设 \(X\sim N(10,4)\)，它的标准差是？</p>
+    <div class="quiz-options"><button data-choice="A">A. 4</button><button data-choice="B">B. 10</button><button data-choice="C">C. \(\sqrt{10}\)</button><button data-choice="D">D. 2</button></div>
+    <p class="quiz-feedback" hidden>\(N(\mu,\sigma^2)\) 的第二个参数是方差 4，所以标准差 \(\sigma=2\)。</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="active" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

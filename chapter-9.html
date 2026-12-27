@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>方差分析与回归分析 · 概率论与数理统计零基础精讲</title>
+<meta name="description" content="方差分析与回归分析：比较多个均值，刻画变量间的线性关系。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:title" content="方差分析与回归分析 · 概率论与数理统计零基础精讲">
+<meta property="og:description" content="方差分析与回归分析：比较多个均值，刻画变量间的线性关系。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="chapter-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link active " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero">
+  <div class="eyebrow">CHAPTER 09 · 原讲义 P86–P91</div>
+  <h1>方差分析与回归分析</h1>
+  <p class="chapter-sub">比较多个均值，刻画变量间的线性关系</p>
+  <p class="lead">这两部分是前面理论的“组合应用”：方差分析把总变异拆成“组间”与“组内”，再用 \(F\) 检验比较；回归分析用最小二乘找一条直线，再用 \(t\) 或 \(F\) 检验这条直线是否有意义。</p>
+  <div class="goal-grid">
+    <div><span>学完你会</span><p>独立填完单因素方差分析表</p></div>
+    <div><span>学完你会</span><p>用最小二乘算回归方程</p></div>
+    <div><span>学完你会</span><p>分清平方和、自由度、均方与 \(F\) 统计量</p></div>
+    <div><span>学完你会</span><p>说清“显著”不等于“相关很强”</p></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2>本章考点地图</h2>
+  <div class="map-list">
+    <div class="map-row"><span class="stars">★★★</span><strong>单因素方差分析的平方和分解</strong><span>会填方差分析表</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>自由度、均方、\(F\) 检验</strong><span>自由度别错，拒绝域在右侧</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>最小二乘估计</strong><span>\(\hat\beta_1=l_{xy}/l_{xx}\)，直线过 \((\bar x,\bar y)\)</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>回归方程的显著性检验</strong><span>\(F\) 检验或 \(t\) 检验，二者等价</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>预测与残差</strong><span>点预测 \(\hat y=\hat\beta_0+\hat\beta_1x\)</span></div>
+  </div>
+</section>
+
+<section class="content-card scaffold-card">
+  <span class="card-kicker">零基础先修 · 先看懂两个问题</span>
+  <h2>“几组均值一样吗？”和“两个变量有线性的关系吗？”</h2>
+  <p>方差分析比较三组或更多组的均值：如果组与组之间差得比组内随机波动还大，就说明各组均值不全相同。回归分析研究两个数值变量：给 \(x\) 一个变化，\(y\) 平均会跟着变多少，用一条直线概括。</p>
+  <p>两者都用 \(F\) 统计量，但方差分析是“组间均方 ÷ 组内均方”，回归是“回归均方 ÷ 残差均方”。共同思想：<strong>信号 ÷ 噪声</strong>。</p>
+</section>
+
+<section class="lesson-section" id="s9-1">
+  <div class="section-head"><span class="section-no">9.1</span><h2>单因素方差分析：把总变异拆成两块</h2></div>
+  <p>设因素 \(A\) 有 \(k\) 个水平，第 \(i\) 个水平下做了 \(n_i\) 次试验，得到 \(x_{ij}\)（\(j=1,\ldots,n_i\)），总样本数 \(n=\sum_i n_i\)。记组均值 \(\bar x_{i\cdot}=\frac1{n_i}\sum_jx_{ij}\)，总均值 \(\bar x_{\cdot\cdot}=\frac1n\sum_i\sum_jx_{ij}\)。</p>
+  <p><strong>假设：</strong>\(H_0:\mu_1=\mu_2=\cdots=\mu_k\)；\(H_1:\) 至少有一对均值不等。注意 \(H_1\) 不指定是哪一对。</p>
+  <div class="callout key"><strong>平方和分解</strong>
+    \[
+    SST=\sum_{i=1}^k\sum_{j=1}^{n_i}(x_{ij}-\bar x_{\cdot\cdot})^2
+    =SSA+SSE,
+    \]
+    \[
+    SSA=\sum_{i=1}^kn_i(\bar x_{i\cdot}-\bar x_{\cdot\cdot})^2,\qquad
+    SSE=\sum_{i=1}^k\sum_{j=1}^{n_i}(x_{ij}-\bar x_{i\cdot})^2.
+    \]
+    <p>\(SST\) 总平方和，\(SSA\) 组间（因素）平方和，\(SSE\) 组内（误差）平方和。自由度也相加：\(df_T=n-1\)，\(df_A=k-1\)，\(df_E=n-k\)。</p>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>来源</th><th>平方和</th><th>自由度</th><th>均方</th><th>\(F\) 值</th></tr></thead><tbody>
+    <tr><td>因素（组间）</td><td>\(SSA\)</td><td>\(k-1\)</td><td>\(MSA=SSA/(k-1)\)</td><td>\(F=MSA/MSE\)</td></tr>
+    <tr><td>误差（组内）</td><td>\(SSE\)</td><td>\(n-k\)</td><td>\(MSE=SSE/(n-k)\)</td><td>—</td></tr>
+    <tr><td>总和</td><td>\(SST\)</td><td>\(n-1\)</td><td>—</td><td>—</td></tr>
+  </tbody></table></div>
+  <p>\(H_0\) 成立时，\(F\sim F(k-1,n-k)\)，右侧拒绝域 \(F\ge F_\alpha(k-1,n-k)\)。若 \(F&lt;1\)，几乎可以断定不显著——组间差异还比不上随机波动。</p>
+</section>
+
+<section class="lesson-section" id="s9-2">
+  <div class="section-head"><span class="section-no">9.2</span><h2>一元线性回归：最小二乘与显著性</h2></div>
+  <p><strong>模型：</strong>\(Y=\beta_0+\beta_1x+\varepsilon\)，其中 \(\varepsilon\sim N(0,\sigma^2)\) 且相互独立；\(\beta_0\) 为截距，\(\beta_1\) 为斜率，\(\varepsilon\) 为随机误差。样本为 \((x_i,y_i)\)，\(i=1,\ldots,n\)。</p>
+  <div class="callout key"><strong>最小二乘估计</strong>
+    \[
+    l_{xx}=\sum_{i=1}^n(x_i-\bar x)^2=\sum x_i^2-n\bar x^2,
+    \]
+    \[
+    l_{xy}=\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)=\sum x_iy_i-n\bar x\bar y,
+    \]
+    \[
+    \hat\beta_1=\frac{l_{xy}}{l_{xx}},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x.
+    \]
+    <p>回归直线必过样本中心 \((\bar x,\bar y)\)，可用 \(\bar y=\hat\beta_0+\hat\beta_1\bar x\) 验算。</p>
+  </div>
+  <p><strong>残差平方和与误差方差：</strong></p>
+  \[
+  SSE=\sum_{i=1}^n(y_i-\hat y_i)^2=l_{yy}-\hat\beta_1l_{xy},\qquad
+  \hat\sigma^2=\frac{SSE}{n-2}.
+  \]
+  <p>残差自由度是 \(n-2\)：拟合了 \(\beta_0,\beta_1\) 两个参数。</p>
+  <div class="callout key"><strong>回归方程的显著性检验</strong><p>检验 \(H_0:\beta_1=0\)（\(x\) 与 \(y\) 无线性关系），\(H_1:\beta_1\ne0\)。</p>
+    \[
+    SSR=\hat\beta_1l_{xy}=\hat\beta_1^2l_{xx},\qquad SST=l_{yy}=SSR+SSE,
+    \]
+    \[
+    F=\frac{SSR/1}{SSE/(n-2)}=\frac{MSR}{MSE}\sim F(1,n-2).
+    \]
+    <p>等价地，\(t=\frac{\hat\beta_1}{\hat\sigma/\sqrt{l_{xx}}}\sim t(n-2)\)，且 \(F=t^2\)。拒绝域：\(F\ge F_\alpha(1,n-2)\) 或 \(|t|\ge t_{\alpha/2}(n-2)\)。</p></div>
+  <p>拟合优度 \(R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}\)，越接近 1 说明线性拟合越好。注意：显著（\(F\) 大或 \(p\) 小）只说明“斜率不为 0 的证据强”，与 \(R^2\) 高低是两件事。</p>
+</section>
+
+<section class="content-card examples-card">
+  <span class="card-kicker">典型例题 · 先自己做，再看步骤</span>
+  <h2>例题精讲</h2>
+  <details class="example"><summary><span>例 9-1 单因素方差分析全流程</span><span class="tag">三种工艺比较</span></summary>
+    <div class="example-body"><p class="prompt">三种工艺生产的零件强度数据如下（每组 5 个）：<br>工艺 A：10, 11, 12, 13, 14；工艺 B：12, 13, 14, 15, 16；工艺 C：8, 9, 10, 11, 12。<br>在 \(\alpha=0.05\) 下检验三种工艺的强度均值是否有显著差异。</p>
+    <p class="hint"><strong>先想：</strong>三组均值分别为 12、14、10，总均值 12。先算 \(SSA\)，再算每组内部偏差平方和得到 \(SSE\)。</p>
+    <ol><li>\(\bar x_A=12,\ \bar x_B=14,\ \bar x_C=10,\ \bar x_{\cdot\cdot}=12\)。</li><li>\(SSA=5[(12-12)^2+(14-12)^2+(10-12)^2]=5(0+4+4)=40\)。</li><li>每组内偏差平方和：A 组 \((10-12)^2+(11-12)^2+0+1+4=10\)；B 组 \((12-14)^2+(-1)^2+0+1+4=10\)；C 组 \((8-10)^2+(-1)^2+0+1+4=10\)。所以 \(SSE=10+10+10=30\)，\(SST=70\)，验算 \(SST=SSA+SSE=40+30=70\)。</li><li>自由度：\(df_A=2,\ df_E=12,\ df_T=14\)。均方：\(MSA=40/2=20,\ MSE=30/12=2.5\)。</li><li>\(F=20/2.5=8\)。查表 \(F_{0.05}(2,12)=3.89\)，\(8>3.89\)，拒绝 \(H_0\)。</li></ol>
+    <p class="answer"><strong>结论：</strong>在 \(\alpha=0.05\) 下，三种工艺的零件强度均值有显著差异。</p></div>
+  </details>
+  <details class="example"><summary><span>例 9-2 最小二乘估计、残差与显著性检验</span><span class="tag">一元线性回归</span></summary>
+    <div class="example-body"><p class="prompt">某产品产量 \(x\)（千件）与单位成本 \(y\)（元）的 5 组数据为 \((1,10.2),(2,9.5),(3,8.9),(4,8.1),(5,7.6)\)。（1）求回归方程；（2）求残差平方和与 \(\hat\sigma^2\)；（3）在 \(\alpha=0.05\) 下检验线性关系是否显著；（4）预测 \(x=6\) 时的单位成本。</p>
+    <p class="hint"><strong>先想：</strong>先算 \(\bar x=3,\ \bar y=8.86\)，再算三个离差和 \(l_{xx},l_{xy},l_{yy}\)。</p>
+    <ol><li>\(l_{xx}=\sum(x_i-3)^2=10\)。</li><li>\(l_{xy}=(-2)(1.34)+(-1)(0.64)+0+(1)(-0.76)+(2)(-1.26)=-6.6\)。</li><li>\(\hat\beta_1=l_{xy}/l_{xx}=-0.66\)，\(\hat\beta_0=\bar y-\hat\beta_1\bar x=8.86-(-0.66)(3)=10.84\)。回归方程 \(\hat y=10.84-0.66x\)。</li><li>\(l_{yy}=1.34^2+0.64^2+0.04^2+0.76^2+1.26^2=4.372\)；\(SSR=\hat\beta_1l_{xy}=4.356\)；\(SSE=l_{yy}-SSR=0.016\)；\(\hat\sigma^2=SSE/(5-2)=0.005333\)。</li><li>\(F=\frac{SSR/1}{SSE/3}=\frac{4.356}{0.005333}\approx816.75\)；\(F_{0.05}(1,3)=10.13\)，拒绝 \(H_0:\beta_1=0\)。</li><li>预测 \(x=6\)：\(\hat y=10.84-0.66\times6=6.88\) 元。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(\hat y=10.84-0.66x\)；\(SSE=0.016,\ \hat\sigma^2\approx0.00533\)；线性关系显著；\(x=6\) 时点预测约 6.88 元。\(R^2=4.356/4.372\approx0.9963\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 9-3 残差与点预测</span><span class="tag">应用</span></summary>
+    <div class="example-body"><p class="prompt">承例 9-2，求 \(x=5\) 处的残差，并说明“回归显著”是否等于“可以拿它精确预测”。</p>
+    <p class="hint"><strong>先想：</strong>残差 \(=y_i-\hat y_i\)。</p>
+    <ol><li>\(x=5\) 时 \(\hat y=10.84-0.66\times5=7.54\)，实际 \(y=7.6\)，残差 \(e=7.6-7.54=0.06\)。</li><li>本题 \(R^2\approx0.9963\)，拟合很好；但一般来说，显著只说明斜率不为 0，不代表 \(R^2\) 高，也不保证预测精确。</li></ol>
+    <p class="answer"><strong>答案：</strong>残差 0.06；显著 ≠ 预测一定准，还要看 \(R^2\)、残差和模型假设。</p></div>
+  </details>
+</section>
+
+<section class="content-card pitfalls-card">
+  <span class="card-kicker">易错诊所</span>
+  <h2>本章易错点</h2>
+  <div class="pitfall"><h3>1. 方差分析三个平方和用错均值</h3><p><span class="wrong">错：</span>算 \(SSA\) 时逐点减总均值；算 \(SSE\) 时用总均值。</p><p><span class="why">为什么错：</span>\(SSA\) 是“组间”，用组均值与总均值，且要乘组容量；\(SSE\) 是“组内”，用组均值。</p><p><span class="right">正确做法：</span>三条口诀：总看总均值，组间看两个均值，组内看组均值；算完验 \(SST=SSA+SSE\)。</p></div>
+  <div class="pitfall"><h3>2. 自由度写错</h3><p><span class="wrong">错：</span>\(df_A=k,\ df_E=n-1\)。</p><p><span class="why">为什么错：</span>组间自由度是“水平数减 1”（\(k-1\)）；组内自由度是“总数减水平数”（\(n-k\)）。</p><p><span class="right">正确做法：</span>三个自由度必须相加：\((k-1)+(n-k)=n-1\)，用它自查。</p></div>
+  <div class="pitfall"><h3>3. 回归系数公式分子分母写反</h3><p><span class="wrong">错：</span>\(\hat\beta_1=l_{xy}/l_{yy}\)。</p><p><span class="why">为什么错：</span>斜率是“\(y\) 对 \(x\) 的变化率”，分母必须是 \(x\) 的离差平方和 \(l_{xx}\)。</p><p><span class="right">正确做法：</span>记“自变量在分母”：\(\hat\beta_1=l_{xy}/l_{xx}\)。算完用 \(\hat\beta_0=\bar y-\hat\beta_1\bar x\) 验直线过中心。</p></div>
+  <div class="pitfall"><h3>4. 残差平方和的自由度写错</h3><p><span class="wrong">错：</span>写 \(SSE/n\) 或 \(SSE/(n-1)\)。</p><p><span class="why">为什么错：</span>拟合了 \(\beta_0,\beta_1\) 两个参数，残差自由度是 \(n-2\)。</p><p><span class="right">正确做法：</span>一元回归一律用 \(\hat\sigma^2=SSE/(n-2)\)；多元回归是 \(n-p-1\)（\(p\) 为自变量个数）。</p></div>
+  <div class="pitfall"><h3>5. 把“显著”当成“相关很强”</h3><p><span class="wrong">错：</span>检验显著就断言“\(x\) 能决定 \(y\)”。</p><p><span class="why">为什么错：</span>显著性只说明斜率不为 0 的证据强，与拟合优度 \(R^2\) 是两件事。样本很大时，微弱的关系也会显著。</p><p><span class="right">正确做法：</span>显著性看 \(F\) 或 \(p\)，拟合好坏看 \(R^2\)。两者分开表述。</p></div>
+  <div class="pitfall"><h3>6. 用错均方做 \(F\) 的分母</h3><p><span class="wrong">错：</span>方差分析写 \(F=MSA/SST\)。</p><p><span class="why">为什么错：</span>\(F\) 是“组间均方 ÷ 组内均方”，分母是 \(MSE\)，不是总平方和。</p><p><span class="right">正确做法：</span>先填表：均方 = 平方和 ÷ 自由度，再让两个均方相除。</p></div>
+</section>
+
+<section class="content-card formula-card">
+  <span class="card-kicker">公式速记</span>
+  <h2>本章必背公式</h2>
+  <div class="formula-list">
+    <div><span>平方和分解</span>\[SST=SSA+SSE,\qquad df_T=df_A+df_E\]</div>
+    <div><span>组间与组内</span>\[SSA=\sum_i n_i(\bar x_{i\cdot}-\bar x_{\cdot\cdot})^2,\quad SSE=\sum_i\sum_j(x_{ij}-\bar x_{i\cdot})^2\]</div>
+    <div><span>方差分析 \(F\)</span>\[F=\frac{SSA/(k-1)}{SSE/(n-k)}\sim F(k-1,n-k)\]</div>
+    <div><span>最小二乘</span>\[\hat\beta_1=\frac{l_{xy}}{l_{xx}},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x\]</div>
+    <div><span>残差与误差方差</span>\[SSE=l_{yy}-\hat\beta_1l_{xy},\qquad \hat\sigma^2=\frac{SSE}{n-2}\]</div>
+    <div><span>回归平方和</span>\[SSR=\hat\beta_1l_{xy}=\hat\beta_1^2l_{xx},\qquad SST=SSR+SSE\]</div>
+    <div><span>回归显著性</span>\[F=\frac{SSR}{SSE/(n-2)}\sim F(1,n-2),\qquad R^2=\frac{SSR}{SST}\]</div>
+    <div><span>预测</span>\[\hat y=\hat\beta_0+\hat\beta_1x\]</div>
+  </div>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">30 秒自测</span>
+  <h2>本章小测</h2>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">1. 单因素方差分析中，若有 \(k=4\) 组，每组 \(n_i=5\)，则组内自由度 \(df_E\) 为？</p>
+    <div class="quiz-options"><button data-choice="A">A. 3</button><button data-choice="B">B. 4</button><button data-choice="C">C. 16</button><button data-choice="D">D. 19</button></div>
+    <p class="quiz-feedback" hidden>\(n=4\times5=20\)，\(df_E=n-k=20-4=16\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="A">
+    <p class="quiz-q">2. 一元线性回归中，残差平方和 \(SSE=12\)，\(n=6\)，则误差方差估计 \(\hat\sigma^2\) 为？</p>
+    <div class="quiz-options"><button data-choice="A">A. 3</button><button data-choice="B">B. 2.4</button><button data-choice="C">C. 12/6=2</button><button data-choice="D">D. 12/5</button></div>
+    <p class="quiz-feedback" hidden>一元回归残差自由度是 \(n-2=4\)，\(\hat\sigma^2=12/4=3\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">3. 已知 \(l_{xx}=20,l_{xy}=-40,\bar x=3,\bar y=10\)，回归方程是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(\hat y=16+2x\)</button><button data-choice="B">B. \(\hat y=16-2x\)</button><button data-choice="C">C. \(\hat y=10-2x\)</button><button data-choice="D">D. \(\hat y=4+2x\)</button></div>
+    <p class="quiz-feedback" hidden>\(\hat\beta_1=-40/20=-2\)，\(\hat\beta_0=10-(-2)\times3=16\)，所以 \(\hat y=16-2x\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="D">
+    <p class="quiz-q">4. 回归检验得到很小的 \(p\) 值，这说明？</p>
+    <div class="quiz-options"><button data-choice="A">A. 一定有因果关系</button><button data-choice="B">B. \(R^2\) 一定接近 1</button><button data-choice="C">C. 预测一定很准确</button><button data-choice="D">D. 有较强证据认为斜率不为 0</button></div>
+    <p class="quiz-feedback" hidden>显著只说明斜率不为 0 的证据强；与因果关系、\(R^2\) 高低、预测精度都不是一回事。</p>
+  </div>
+</section>
+<div class="chapter-finish"><button class="btn primary" type="button" data-complete-chapter="9" aria-pressed="false">标记本章已学完</button><span class="finish-hint">学完一遍后再点，进度只保存在当前浏览器。</span></div>
+<nav class="chapter-nav" aria-label="章节导航"><a class="prev" href="chapter-8.html"><small>← 上一章</small><strong>假设检验</strong></a><a class="next" href="practice.html"><small>下一站 →</small><strong>RecallForge 互动练习</strong></a></nav>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="active" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

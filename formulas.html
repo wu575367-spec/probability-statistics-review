@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>公式总表 · 概率论与数理统计</title>
+<meta name="description" content="概率论与数理统计九章必背公式总表，可搜索、可遮住默写自测。">
+<meta property="og:title" content="公式总表 · 概率论与数理统计">
+<meta property="og:description" content="概率论与数理统计九章必背公式总表，可搜索、可遮住默写自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="formulas-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link " href="index.html#chapters">九章精讲</a><a class="nav-link active " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero formulas-hero">
+  <div class="eyebrow">FORMULA SHEET · 按章整理</div>
+  <h1>公式总表</h1>
+  <p class="chapter-sub">先理解条件，再记公式</p>
+  <p class="lead">这里把九章的必背公式放在一页。每个公式都标了章节；搜索框可以按“贝叶斯、方差、置信、检验”等关键词筛选。点“遮住公式”可以只留名称，自己默写。</p>
+  <div class="formula-tools">
+    <div class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="formula-search" placeholder="搜索公式名称，如：贝叶斯、方差、F 检验" autocomplete="off"><button type="button" data-search-clear>清空</button></div>
+    <button class="btn ghost" type="button" data-mask-formulas aria-pressed="false">遮住公式，默写自测</button>
+  </div>
+  <p class="search-status" id="formula-status" aria-live="polite"></p>
+</section>
+
+<div id="formula-sheet">
+<section class="formula-chapter" data-formula-chapter="1"><h2>01 · 随机事件与概率 <small><a href="chapter-1.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="随机事件与概率 补集"><div class="formula-label">补集</div><div class="formula-body">\[P(\bar A)=1-P(A)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机事件与概率 两事件加法"><div class="formula-label">两事件加法</div><div class="formula-body">\[P(A\cup B)=P(A)+P(B)-P(AB)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机事件与概率 减法"><div class="formula-label">减法</div><div class="formula-body">\[P(A-B)=P(A)-P(AB)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机事件与概率 条件概率"><div class="formula-label">条件概率</div><div class="formula-body">\[P(A\mid B)=\frac{P(AB)}{P(B)}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机事件与概率 乘法公式"><div class="formula-label">乘法公式</div><div class="formula-body">\[P(AB)=P(B)P(A\mid B)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机事件与概率 全概率公式"><div class="formula-label">全概率公式</div><div class="formula-body">\[P(A)=\sum_{i=1}^n P(B_i)P(A\mid B_i)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机事件与概率 贝叶斯公式"><div class="formula-label">贝叶斯公式</div><div class="formula-body">\[P(B_j\mid A)=\frac{P(B_j)P(A\mid B_j)}{P(A)}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机事件与概率 独立与伯努利"><div class="formula-label">独立与伯努利</div><div class="formula-body">\[P(AB)=P(A)P(B),\qquad P(X=k)=C_n^k p^k(1-p)^{n-k}\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="2"><h2>02 · 一维随机变量及其分布 <small><a href="chapter-2.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 分布函数"><div class="formula-label">分布函数</div><div class="formula-body">\[F(x)=P(X\le x),\quad P(a&lt;X\le b)=F(b)-F(a)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 离散型"><div class="formula-label">离散型</div><div class="formula-body">\[F(x)=\sum_{x_i\le x}p_i,\quad p_i\ge0,\quad \sum_i p_i=1\]</div></div>
+<div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 连续型"><div class="formula-label">连续型</div><div class="formula-body">\[F(x)=\int_{-\infty}^x f(t)\,dt,\quad f(x)=F'(x)\text{（连续点）}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 二项与泊松"><div class="formula-label">二项与泊松</div><div class="formula-body">\[P(X=k)=C_n^kp^k(1-p)^{n-k},\quad P(X=k)=\frac{\lambda^k}{k!}e^{-\lambda}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 几何分布"><div class="formula-label">几何分布</div><div class="formula-body">\[P(X=k)=(1-p)^{k-1}p,\quad P(X>m+n\mid X>m)=P(X>n)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 正态标准化"><div class="formula-label">正态标准化</div><div class="formula-body">\[Z=\frac{X-\mu}{\sigma}\sim N(0,1),\quad P(X\le x)=\Phi\!\left(\frac{x-\mu}{\sigma}\right)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 单调变换"><div class="formula-label">单调变换</div><div class="formula-body">\[f_Y(y)=f_X(g^{-1}(y))\left|\frac{d}{dy}g^{-1}(y)\right|\]</div></div>
+<div class="formula-item" tabindex="0" data-search="一维随机变量及其分布 泊松近似"><div class="formula-label">泊松近似</div><div class="formula-body">\[\lambda=np,\quad C_n^kp^k(1-p)^{n-k}\approx\frac{\lambda^k}{k!}e^{-\lambda}\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="3"><h2>03 · 多维随机变量及其分布 <small><a href="chapter-3.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 矩形概率"><div class="formula-label">矩形概率</div><div class="formula-body">\[P(a&lt;X\le b,c&lt;Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 边缘"><div class="formula-label">边缘</div><div class="formula-body">\[f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy,\quad P(X=x_i)=\sum_jp_{ij}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 条件"><div class="formula-label">条件</div><div class="formula-body">\[f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)},\quad P(X=x_i\mid Y=y_j)=\frac{p_{ij}}{P(Y=y_j)}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 独立"><div class="formula-label">独立</div><div class="formula-body">\[f(x,y)=f_X(x)f_Y(y)\quad\text{或}\quad p_{ij}=P(X=x_i)P(Y=y_j)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 卷积"><div class="formula-label">卷积</div><div class="formula-body">\[f_{X+Y}(z)=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,dx\]</div></div>
+<div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 正态可加"><div class="formula-label">正态可加</div><div class="formula-body">\[X+Y\sim N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 最值分布"><div class="formula-label">最值分布</div><div class="formula-body">\[F_{\max}(z)=\prod_iF_i(z),\quad F_{\min}(z)=1-\prod_i[1-F_i(z)]\]</div></div>
+<div class="formula-item" tabindex="0" data-search="多维随机变量及其分布 二维均匀"><div class="formula-label">二维均匀</div><div class="formula-body">\[f(x,y)=\frac1{|D|}\ (x,y)\in D,\qquad P(A)=\frac{|A|}{|D|}\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="4"><h2>04 · 随机变量的数字特征 <small><a href="chapter-4.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="随机变量的数字特征 期望"><div class="formula-label">期望</div><div class="formula-body">\[E(X)=\sum_i x_ip_i\quad\text{或}\quad E(X)=\int_{-\infty}^{+\infty}xf(x)\,dx\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机变量的数字特征 函数期望"><div class="formula-label">函数期望</div><div class="formula-body">\[E[g(X)]=\sum_i g(x_i)p_i\quad\text{或}\quad \int_{-\infty}^{+\infty}g(x)f(x)\,dx\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机变量的数字特征 线性性质"><div class="formula-label">线性性质</div><div class="formula-body">\[E(aX+bY+c)=aE(X)+bE(Y)+c\quad(\text{无条件})\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机变量的数字特征 方差"><div class="formula-label">方差</div><div class="formula-body">\[D(X)=E(X^2)-[E(X)]^2,\qquad D(aX+b)=a^2D(X)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机变量的数字特征 独立可加"><div class="formula-label">独立可加</div><div class="formula-body">\[D(X\pm Y)=D(X)+D(Y)\quad(X,Y\text{ 独立})\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机变量的数字特征 协方差与相关系数"><div class="formula-label">协方差与相关系数</div><div class="formula-body">\[\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y),\quad \rho=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机变量的数字特征 和差方差"><div class="formula-label">和差方差</div><div class="formula-body">\[D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="随机变量的数字特征 切比雪夫"><div class="formula-label">切比雪夫</div><div class="formula-body">\[P(|X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{\varepsilon^2}\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="5"><h2>05 · 大数定律与中心极限定理 <small><a href="chapter-5.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="大数定律与中心极限定理 依概率收敛"><div class="formula-label">依概率收敛</div><div class="formula-body">\[\forall\varepsilon>0,\quad P(|X_n-X|\ge\varepsilon)\to0\]</div></div>
+<div class="formula-item" tabindex="0" data-search="大数定律与中心极限定理 切比雪夫大数定律"><div class="formula-label">切比雪夫大数定律</div><div class="formula-body">\[X_i\text{ 独立},\ D(X_i)\le C\Rightarrow \bar X\xrightarrow{P}\frac1n\sum E(X_i)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="大数定律与中心极限定理 辛钦大数定律"><div class="formula-label">辛钦大数定律</div><div class="formula-body">\[X_i\text{ i.i.d.},\ E(X_i)=\mu\Rightarrow \bar X\xrightarrow{P}\mu\]</div></div>
+<div class="formula-item" tabindex="0" data-search="大数定律与中心极限定理 中心极限定理"><div class="formula-label">中心极限定理</div><div class="formula-body">\[\frac{\sum_{i=1}^nX_i-n\mu}{\sqrt n\,\sigma}\xrightarrow{d}N(0,1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="大数定律与中心极限定理 二项正态近似"><div class="formula-label">二项正态近似</div><div class="formula-body">\[\frac{X-np}{\sqrt{np(1-p)}}\approx N(0,1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="大数定律与中心极限定理 平均值标准差"><div class="formula-label">平均值标准差</div><div class="formula-body">\[\sigma_{\bar X}=\frac{\sigma}{\sqrt n}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="大数定律与中心极限定理 连续性修正"><div class="formula-label">连续性修正</div><div class="formula-body">\[P(X\le k)\approx P(X\le k+0.5)\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="6"><h2>06 · 样本及抽样分布 <small><a href="chapter-6.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="样本及抽样分布 样本均值与样本方差"><div class="formula-label">样本均值与样本方差</div><div class="formula-body">\[\bar X=\frac1n\sum X_i,\qquad S^2=\frac1{n-1}\sum(X_i-\bar X)^2\]</div></div>
+<div class="formula-item" tabindex="0" data-search="样本及抽样分布 样本均值的分布"><div class="formula-label">样本均值的分布</div><div class="formula-body">\[\bar X\sim N\!\left(\mu,\frac{\sigma^2}{n}\right)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="样本及抽样分布 样本方差的分布"><div class="formula-label">样本方差的分布</div><div class="formula-body">\[\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="样本及抽样分布 \(t\) 统计量"><div class="formula-label">\(t\) 统计量</div><div class="formula-body">\[T=\frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="样本及抽样分布 方差比"><div class="formula-label">方差比</div><div class="formula-body">\[\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,n_2-1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="样本及抽样分布 等方差时"><div class="formula-label">等方差时</div><div class="formula-body">\[\frac{S_1^2}{S_2^2}\sim F(n_1-1,n_2-1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="样本及抽样分布 分位数关系"><div class="formula-label">分位数关系</div><div class="formula-body">\[z_{1-\alpha}=-z_\alpha,\quad t_{1-\alpha}(n)=-t_\alpha(n),\quad F_{1-\alpha}(n_1,n_2)=\frac1{F_\alpha(n_2,n_1)}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="样本及抽样分布 卡方可加性"><div class="formula-label">卡方可加性</div><div class="formula-body">\[\chi^2(m)+\chi^2(n)=\chi^2(m+n)\quad(\text{独立})\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="7"><h2>07 · 参数估计 <small><a href="chapter-7.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="参数估计 矩估计"><div class="formula-label">矩估计</div><div class="formula-body">\[\frac1n\sum X_i^k=E(X^k)\quad(k=1,\ldots,m)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="参数估计 似然函数"><div class="formula-label">似然函数</div><div class="formula-body">\[L(\theta)=\prod_{i=1}^nf(x_i;\theta)\quad\text{或}\quad\prod_iP(X=x_i;\theta)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="参数估计 无偏与有效"><div class="formula-label">无偏与有效</div><div class="formula-body">\[E(\hat\theta)=\theta;\quad \hat\theta_1\text{ 比 }\hat\theta_2\text{ 有效}\iff D(\hat\theta_1)&lt;D(\hat\theta_2)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="参数估计 均值区间（已知）"><div class="formula-label">均值区间（已知）</div><div class="formula-body">\[\bar x\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="参数估计 均值区间（未知）"><div class="formula-label">均值区间（未知）</div><div class="formula-body">\[\bar x\pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="参数估计 方差区间"><div class="formula-label">方差区间</div><div class="formula-body">\[\left[\frac{(n-1)s^2}{\chi^2_{\alpha/2}(n-1)},\frac{(n-1)s^2}{\chi^2_{1-\alpha/2}(n-1)}\right]\]</div></div>
+<div class="formula-item" tabindex="0" data-search="参数估计 比例区间"><div class="formula-label">比例区间</div><div class="formula-body">\[\hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="参数估计 合并方差"><div class="formula-label">合并方差</div><div class="formula-body">\[S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="8"><h2>08 · 假设检验 <small><a href="chapter-8.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="假设检验 两类错误"><div class="formula-label">两类错误</div><div class="formula-body">\[P(\text{拒}\mid H_0\text{真})=\alpha,\qquad P(\text{不拒}\mid H_0\text{假})=\beta\]</div></div>
+<div class="formula-item" tabindex="0" data-search="假设检验 均值（\(\sigma\) 已知）"><div class="formula-label">均值（\(\sigma\) 已知）</div><div class="formula-body">\[z=\frac{\bar x-\mu_0}{\sigma/\sqrt n},\quad \text{双侧拒绝域 }|z|\ge z_{\alpha/2}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="假设检验 均值（\(\sigma\) 未知）"><div class="formula-label">均值（\(\sigma\) 未知）</div><div class="formula-body">\[t=\frac{\bar x-\mu_0}{s/\sqrt n}\sim t(n-1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="假设检验 方差"><div class="formula-label">方差</div><div class="formula-body">\[\chi^2=\frac{(n-1)s^2}{\sigma_0^2}\sim\chi^2(n-1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="假设检验 两方差比"><div class="formula-label">两方差比</div><div class="formula-body">\[F=\frac{s_1^2}{s_2^2}\sim F(n_1-1,n_2-1)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="假设检验 两均值差（等方差）"><div class="formula-label">两均值差（等方差）</div><div class="formula-body">\[t=\frac{\bar x_1-\bar x_2}{S_p\sqrt{1/n_1+1/n_2}}\sim t(n_1+n_2-2)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="假设检验 比例检验"><div class="formula-label">比例检验</div><div class="formula-body">\[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="假设检验 拟合优度与独立性"><div class="formula-label">拟合优度与独立性</div><div class="formula-body">\[\chi^2=\sum\frac{(O_i-E_i)^2}{E_i}\sim\chi^2(k-1-r),\qquad \chi^2=\sum\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\sim\chi^2((r-1)(c-1))\]</div></div></div></section>
+<section class="formula-chapter" data-formula-chapter="9"><h2>09 · 方差分析与回归分析 <small><a href="chapter-9.html">回本章 →</a></small></h2><div class="formula-grid"><div class="formula-item" tabindex="0" data-search="方差分析与回归分析 平方和分解"><div class="formula-label">平方和分解</div><div class="formula-body">\[SST=SSA+SSE,\qquad df_T=df_A+df_E\]</div></div>
+<div class="formula-item" tabindex="0" data-search="方差分析与回归分析 组间与组内"><div class="formula-label">组间与组内</div><div class="formula-body">\[SSA=\sum_i n_i(\bar x_{i\cdot}-\bar x_{\cdot\cdot})^2,\quad SSE=\sum_i\sum_j(x_{ij}-\bar x_{i\cdot})^2\]</div></div>
+<div class="formula-item" tabindex="0" data-search="方差分析与回归分析 方差分析 \(F\)"><div class="formula-label">方差分析 \(F\)</div><div class="formula-body">\[F=\frac{SSA/(k-1)}{SSE/(n-k)}\sim F(k-1,n-k)\]</div></div>
+<div class="formula-item" tabindex="0" data-search="方差分析与回归分析 最小二乘"><div class="formula-label">最小二乘</div><div class="formula-body">\[\hat\beta_1=\frac{l_{xy}}{l_{xx}},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x\]</div></div>
+<div class="formula-item" tabindex="0" data-search="方差分析与回归分析 残差与误差方差"><div class="formula-label">残差与误差方差</div><div class="formula-body">\[SSE=l_{yy}-\hat\beta_1l_{xy},\qquad \hat\sigma^2=\frac{SSE}{n-2}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="方差分析与回归分析 回归平方和"><div class="formula-label">回归平方和</div><div class="formula-body">\[SSR=\hat\beta_1l_{xy}=\hat\beta_1^2l_{xx},\qquad SST=SSR+SSE\]</div></div>
+<div class="formula-item" tabindex="0" data-search="方差分析与回归分析 回归显著性"><div class="formula-label">回归显著性</div><div class="formula-body">\[F=\frac{SSR}{SSE/(n-2)}\sim F(1,n-2),\qquad R^2=\frac{SSR}{SST}\]</div></div>
+<div class="formula-item" tabindex="0" data-search="方差分析与回归分析 预测"><div class="formula-label">预测</div><div class="formula-body">\[\hat y=\hat\beta_0+\hat\beta_1x\]</div></div></div></section>
+
+</div>
+<p class="search-empty" id="formula-empty" hidden>没有找到匹配的公式，试试“贝叶斯”“方差”“置信”“检验”等关键词。</p>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="active" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

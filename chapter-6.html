@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>样本及抽样分布 · 概率论与数理统计零基础精讲</title>
+<meta name="description" content="样本及抽样分布：统计学的入口：从“看数据”到“算统计量”。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:title" content="样本及抽样分布 · 概率论与数理统计零基础精讲">
+<meta property="og:description" content="样本及抽样分布：统计学的入口：从“看数据”到“算统计量”。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="chapter-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link active " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero">
+  <div class="eyebrow">CHAPTER 06 · 原讲义 P57–P64</div>
+  <h1>样本及抽样分布</h1>
+  <p class="chapter-sub">统计学的入口：从“看数据”到“算统计量”</p>
+  <p class="lead">从这一章起，视角翻转：以前是“已知分布算概率”，现在是“只知道一堆数，反推分布里的参数”。翻转发力的前提是：你得知道由样本算出的那些量服从什么分布。</p>
+  <div class="goal-grid">
+    <div><span>学完你会</span><p>会算样本均值、样本方差，知道分母为什么是 \(n-1\)</p></div>
+    <div><span>学完你会</span><p>分清 \(\chi^2,t,F\) 三大抽样分布</p></div>
+    <div><span>学完你会</span><p>背出正态总体的三大抽样定理</p></div>
+    <div><span>学完你会</span><p>读懂上侧分位数并会翻转下侧分位数</p></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2>本章考点地图</h2>
+  <div class="map-list">
+    <div class="map-row"><span class="stars">★★★</span><strong>正态总体三大抽样定理</strong><span>全卷地基，后面估计与检验都靠它</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>\(\chi^2,t,F\) 的定义与性质</strong><span>自由度、对称性、倒数关系</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>样本均值、样本方差计算</strong><span>样本方差除以 \(n-1\)</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>上侧分位数查表</strong><span>下标 = 右侧尾部面积</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>统计量的定义</strong><span>不能含未知参数</span></div>
+  </div>
+</section>
+
+<section class="content-card scaffold-card">
+  <span class="card-kicker">零基础先修 · 样本、统计量与抽样分布</span>
+  <h2>从“数据”到“随机变量的函数”</h2>
+  <p>总体是研究对象的全体（用随机变量 \(X\) 及其分布描述）。从总体中随机抽取 \(n\) 个个体 \(X_1,\ldots,X_n\)，若它们相互独立且与总体同分布，称为简单随机样本。抽样前它们是随机变量，抽样后得到具体数 \(x_1,\ldots,x_n\)。</p>
+  <p><strong>统计量</strong>是不含任何未知参数的样本函数。比如 \(\bar X=\frac1n\sum X_i\) 和 \(S^2=\frac1{n-1}\sum(X_i-\bar X)^2\) 都是统计量；若表达式里出现未知的 \(\mu\) 或 \(\sigma\)，它就不是统计量。</p>
+</section>
+
+<section class="lesson-section" id="s6-1">
+  <div class="section-head"><span class="section-no">6.1</span><h2>样本均值、样本方差与自由度</h2></div>
+  <div class="callout key"><strong>最常用的两个统计量</strong>
+    \[
+    \bar X=\frac1n\sum_{i=1}^nX_i,\qquad
+    S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2.
+    \]
+    <p>样本二阶中心矩 \(B_2=\frac1n\sum(X_i-\bar X)^2=\frac{n-1}{n}S^2\)。考试说“样本方差”一律用 \(S^2\)，分母是 \(n-1\)。</p>
+  </div>
+  <p><strong>为什么除以 \(n-1\)？</strong>因为 \(\bar X\) 本身由样本算出，\(n\) 个偏差满足约束 \(\sum_i(X_i-\bar X)=0\)，只有 \(n-1\) 个可以自由变动，所以自由度是 \(n-1\)。更实质的理由是无偏性：\(E(S^2)=\sigma^2\)，而 \(E(B_2)=\frac{n-1}{n}\sigma^2\) 会系统偏小。</p>
+  <p>还有一个常用恒等式：\(\sum_i(X_i-\bar X)^2=\sum_iX_i^2-n\bar X^2\)。</p>
+</section>
+
+<section class="lesson-section" id="s6-2">
+  <div class="section-head"><span class="section-no">6.2</span><h2>三大抽样分布：\(\chi^2\)、\(t\)、\(F\)</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>分布</th><th>构造</th><th>关键性质</th></tr></thead><tbody>
+    <tr><td>卡方 \(\chi^2(n)\)</td><td>\(X_i\overset{iid}{\sim}N(0,1)\)，\(Y=\sum_{i=1}^nX_i^2\)</td><td>\(E(Y)=n,D(Y)=2n\)；独立可加：\(\chi^2(m)+\chi^2(n)=\chi^2(m+n)\)；右偏</td></tr>
+    <tr><td>\(t\) 分布 \(t(n)\)</td><td>\(T=\dfrac{Z}{\sqrt{Y/n}}\)，\(Z\sim N(0,1)\)，\(Y\sim\chi^2(n)\)，\(Z,Y\) 独立</td><td>关于 0 对称；\(n\) 大时接近标准正态；用于方差未知时均值推断</td></tr>
+    <tr><td>\(F\) 分布 \(F(n_1,n_2)\)</td><td>\(F=\dfrac{Y_1/n_1}{Y_2/n_2}\)，\(Y_1\sim\chi^2(n_1),Y_2\sim\chi^2(n_2)\) 独立</td><td>若 \(F\sim F(n_1,n_2)\)，则 \(1/F\sim F(n_2,n_1)\)；用于方差比</td></tr>
+  </tbody></table></div>
+  <div class="callout key"><strong>分位数记号统一约定</strong><p>\(z_\alpha,\ t_\alpha(n),\ \chi^2_\alpha(n),\ F_\alpha(n_1,n_2)\) 都表示<strong>上侧 \(\alpha\) 分位</strong>：右侧尾部面积等于 \(\alpha\)。所以 \(\alpha\) 越小，分位数越大。</p>
+    \[
+    P(Z>z_\alpha)=\alpha,\qquad z_{1-\alpha}=-z_\alpha;
+    \]
+    \[
+    t_{1-\alpha}(n)=-t_\alpha(n),\qquad
+    F_{1-\alpha}(n_1,n_2)=\frac1{F_\alpha(n_2,n_1)}.
+    \]
+    <p>最后一条翻转时两个自由度也要交换。比如 \(F_{0.95}(8,12)=1/F_{0.05}(12,8)\)。</p>
+  </div>
+</section>
+
+<section class="lesson-section" id="s6-3">
+  <div class="section-head"><span class="section-no">6.3</span><h2>正态总体的三大抽样定理</h2></div>
+  <div class="callout key"><strong>定理 6.1 样本均值</strong>
+    \[
+    X_1,\ldots,X_n\overset{iid}{\sim}N(\mu,\sigma^2)
+    \Rightarrow
+    \bar X\sim N\!\left(\mu,\frac{\sigma^2}{n}\right).
+    \]
+    <p>平均值期望不变，方差缩小 \(n\) 倍，样本越多均值越“稳”。</p>
+  </div>
+  <div class="callout key"><strong>定理 6.2 样本方差</strong>
+    \[
+    \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1),
+    \]
+    <p>且 \(\bar X\) 与 \(S^2\) 相互独立。这个“独立”只对正态总体成立，是后面构造 \(t\) 统计量的前提。</p>
+  </div>
+  <div class="callout key"><strong>定理 6.3 均值、方差未知时的 \(t\) 统计量</strong>
+    \[
+    T=\frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1).
+    \]
+    <p>推导：\(\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)\)，分母根号内 \(\frac{(n-1)S^2}{\sigma^2}/(n-1)\)，二者独立，正好凑成 \(t\) 的定义。</p>
+  </div>
+  <div class="callout key"><strong>定理 6.4 两个独立正态总体的方差比</strong>
+    \[
+    \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,n_2-1).
+    \]
+    <p>当 \(\sigma_1^2=\sigma_2^2\) 时，简化为 \(S_1^2/S_2^2\sim F(n_1-1,n_2-1)\)。</p>
+  </div>
+</section>
+
+<section class="content-card examples-card">
+  <span class="card-kicker">典型例题 · 先自己做，再看步骤</span>
+  <h2>例题精讲</h2>
+  <details class="example"><summary><span>例 6-1 样本均值、样本方差的手算</span><span class="tag">基础必会</span></summary>
+    <div class="example-body"><p class="prompt">从总体中抽取 5 个样本值：2, 4, 4, 6, 9。求 \(\bar x\)、\(s^2\)、\(s\)、样本二阶中心矩 \(B_2\)。</p>
+    <p class="hint"><strong>先想：</strong>先算均值 5，再列“偏差平方”表。</p>
+    <ol><li>\(\bar x=\frac{2+4+4+6+9}{5}=5\)。</li><li>偏差：\(-3,-1,-1,1,4\)，平方和 \(9+1+1+1+16=28\)。</li><li>\(s^2=\frac{28}{5-1}=7\)，\(s=\sqrt7\approx2.646\)。</li><li>\(B_2=\frac{28}{5}=5.6\)。它是有偏的样本二阶中心矩，不是题目说的“样本方差”。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(\bar x=5,\ s^2=7,\ s\approx2.646,\ B_2=5.6\)。</p></div>
+  </details>
+  <details class="example"><summary><span>例 6-2 用定理 6.2 求概率</span><span class="tag">卡方查表</span></summary>
+    <div class="example-body"><p class="prompt">设总体 \(X\sim N(0,1)\)，抽取容量 \(n=16\) 的样本，求 \(P(S^2&lt;0.5)\)。</p>
+    <p class="hint"><strong>先想：</strong>\(\frac{(n-1)S^2}{\sigma^2}=15S^2\sim\chi^2(15)\)，这里 \(\sigma^2=1\)。</p>
+    <ol><li>\(P(S^2&lt;0.5)=P(15S^2&lt;7.5)=P(\chi^2(15)&lt;7.5)\)。</li><li>查表：\(\chi^2_{0.95}(15)=7.261\)，说明 7.261 左侧面积约 0.05。</li><li>7.5 略大于 7.261，所以概率约 0.058（约 5.8%；按表粗略可答约 0.05）。</li></ol>
+    <p class="answer"><strong>答案：</strong>约 \(0.058\)（按题给表粗略估约 \(0.05\)）。</p></div>
+  </details>
+  <details class="example"><summary><span>例 6-3 统计量的构造：方差未知用 \(t\)</span><span class="tag">\(t\) 分布</span></summary>
+    <div class="example-body"><p class="prompt">设总体 \(X\sim N(\mu,\sigma^2)\)，\(\mu,\sigma^2\) 均未知。样本容量 \(n=16\)，\(\bar x=10,\ s=2\)。若原假设 \(\mu=9\)，求检验统计量 \(t\)，并判断在 \(\alpha=0.05\) 双侧检验下是否拒绝。</p>
+    <p class="hint"><strong>先想：</strong>\(\sigma\) 未知，用 \(T=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t(n-1)\)。</p>
+    <ol><li>\(t=\frac{10-9}{2/\sqrt{16}}=\frac{1}{0.5}=2.0\)。</li><li>自由度 \(n-1=15\)，双侧临界值 \(t_{0.025}(15)=2.131\)。</li><li>\(|t|=2.0&lt;2.131\)，未落入拒绝域，所以 \(\alpha=0.05\) 下不能拒绝 \(\mu=9\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(t=2.0\)；不能拒绝 \(\mu=9\)。若用 \(z=1.96\) 会得到相反结论，这是小样本用错分布。</p></div>
+  </details>
+  <details class="example"><summary><span>例 6-4 两个样本方差比与分位数翻转</span><span class="tag">\(F\) 分布</span></summary>
+    <div class="example-body"><p class="prompt">从两个独立正态总体中分别取容量 \(n_1=9,n_2=14\) 的样本，样本方差 \(s_1^2=4,s_2^2=2\)，且两总体方差相同。求 \(s_1^2/s_2^2\) 的分布，并用 \(F_{0.05}\) 表说明双侧检验 \(\alpha=0.10\) 时的临界值。</p>
+    <p class="hint"><strong>先想：</strong>等方差时 \(S_1^2/S_2^2\sim F(n_1-1,n_2-1)=F(8,12)\)。</p>
+    <ol><li>\(F=\frac{s_1^2}{s_2^2}=\frac42=2.0\sim F(8,12)\)（在原假设等方差下）。</li><li>查表：\(F_{0.05}(8,12)=2.85\)。</li><li>左临界：\(F_{0.95}(8,12)=\frac1{F_{0.05}(12,8)}=\frac1{3.28}\approx0.305\)。</li><li>双侧拒绝域为 \(F>2.85\) 或 \(F&lt;0.305\)；2.0 未落入，不能拒绝等方差。</li></ol>
+    <p class="answer"><strong>答案：</strong>分布为 \(F(8,12)\)；临界值约 2.85 与 0.305；2.0 未落入拒绝域。</p></div>
+  </details>
+</section>
+
+<section class="content-card pitfalls-card">
+  <span class="card-kicker">易错诊所</span>
+  <h2>本章易错点</h2>
+  <div class="pitfall"><h3>1. 样本方差分母用 \(n\)</h3><p><span class="wrong">错：</span>写 \(S^2=\frac1n\sum(X_i-\bar X)^2\)。</p><p><span class="why">为什么错：</span>这是样本二阶中心矩 \(B_2\)，期望为 \(\frac{n-1}{n}\sigma^2\)，是有偏的；第 7 章区间估计和第 8 章检验全部依赖 \(S^2\)。</p><p><span class="right">正确做法：</span>样本方差除以 \(n-1\)（无偏）；样本二阶中心矩除以 \(n\)（有偏）。题目说“样本方差”一律用 \(S^2\)。</p></div>
+  <div class="pitfall"><h3>2. 卡方统计量的自由度写成 \(n\)</h3><p><span class="wrong">错：</span>写 \(\frac{nS^2}{\sigma^2}\sim\chi^2(n)\)。</p><p><span class="why">为什么错：</span>定义中已经用了 \(\bar X\)，损失一个自由度，系数与自由度必须同时是 \(n-1\)。</p><p><span class="right">正确做法：</span>标准式 \(\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\)。均值用正态/\(t\)，方差用卡方，别混。</p></div>
+  <div class="pitfall"><h3>3. \(\sigma\) 未知仍用 \(z\)</h3><p><span class="wrong">错：</span>题目说总体方差未知，仍用 \(\frac{\bar X-\mu}{\sigma/\sqrt n}\)。</p><p><span class="why">为什么错：</span>\(\sigma\) 未知，这个量甚至不是统计量；必须用 \(S\) 代替，分布从 \(N(0,1)\) 变成 \(t(n-1)\)。</p><p><span class="right">正确做法：</span>口诀：\(\sigma\) 已知用 \(z\)，未知用 \(t\)，大样本可近似用 \(z\)；小样本必须查 \(t\) 表。</p></div>
+  <div class="pitfall"><h3>4. 把含未知参数的式子当统计量</h3><p><span class="wrong">错：</span>把 \(\frac{\bar X-\mu}{S/\sqrt n}\) 叫统计量。</p><p><span class="why">为什么错：</span>统计量不能含任何未知参数；\(\mu\) 未知时这个式子无法由样本算出。</p><p><span class="right">正确做法：</span>看到含 \(\mu,\sigma\) 的式子，先问“这些参数题目给了吗”。给了才是常数，未给就不是统计量。</p></div>
+  <div class="pitfall"><h3>5. 上侧/下侧分位数理解反</h3><p><span class="wrong">错：</span>认为 \(z_{0.05}\) 是“左侧面积 0.05 的点”。</p><p><span class="why">为什么错：</span>本书记号统一表示右侧尾部面积等于 \(\alpha\)，所以 \(z_{0.05}=1.645\)，不是 \(-1.645\)。</p><p><span class="right">正确做法：</span>记“下标 = 右边的尾巴面积”。\(z_{1-\alpha}=-z_\alpha\)，\(t_{1-\alpha}=-t_\alpha\)；\(F\) 用倒数翻转且交换自由度。</p></div>
+  <div class="pitfall"><h3>6. \(F\) 分位数翻转只换一个自由度</h3><p><span class="wrong">错：</span>写 \(F_{0.95}(8,12)=1/F_{0.05}(8,12)\)。</p><p><span class="why">为什么错：</span>倒数关系是 \(1/F\sim F(n_2,n_1)\)，两个自由度要交换。</p><p><span class="right">正确做法：</span>\(F_{1-\alpha}(n_1,n_2)=1/F_\alpha(n_2,n_1)\)，如 \(F_{0.95}(8,12)=1/F_{0.05}(12,8)\)。</p></div>
+</section>
+
+<section class="content-card formula-card">
+  <span class="card-kicker">公式速记</span>
+  <h2>本章必背公式</h2>
+  <div class="formula-list">
+    <div><span>样本均值与样本方差</span>\[\bar X=\frac1n\sum X_i,\qquad S^2=\frac1{n-1}\sum(X_i-\bar X)^2\]</div>
+    <div><span>样本均值的分布</span>\[\bar X\sim N\!\left(\mu,\frac{\sigma^2}{n}\right)\]</div>
+    <div><span>样本方差的分布</span>\[\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\]</div>
+    <div><span>\(t\) 统计量</span>\[T=\frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1)\]</div>
+    <div><span>方差比</span>\[\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,n_2-1)\]</div>
+    <div><span>等方差时</span>\[\frac{S_1^2}{S_2^2}\sim F(n_1-1,n_2-1)\]</div>
+    <div><span>分位数关系</span>\[z_{1-\alpha}=-z_\alpha,\quad t_{1-\alpha}(n)=-t_\alpha(n),\quad F_{1-\alpha}(n_1,n_2)=\frac1{F_\alpha(n_2,n_1)}\]</div>
+    <div><span>卡方可加性</span>\[\chi^2(m)+\chi^2(n)=\chi^2(m+n)\quad(\text{独立})\]</div>
+  </div>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">30 秒自测</span>
+  <h2>本章小测</h2>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">1. 设 \(X_1,\ldots,X_n\) 是来自 \(N(\mu,\sigma^2)\) 的样本，下列哪个服从 \(\chi^2(n-1)\)？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(\frac{nS^2}{\sigma^2}\)</button><button data-choice="B">B. \(\frac{(\bar X-\mu)^2}{\sigma^2/n}\)</button><button data-choice="C">C. \(\frac{(n-1)S^2}{\sigma^2}\)</button><button data-choice="D">D. \(\frac{\bar X-\mu}{S/\sqrt n}\)</button></div>
+    <p class="quiz-feedback" hidden>定理 6.2：\(\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\)。D 是 \(t(n-1)\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">2. 样本值 1, 3, 5, 7，样本方差 \(s^2\) 等于？</p>
+    <div class="quiz-options"><button data-choice="A">A. 5</button><button data-choice="B">B. 20/3</button><button data-choice="C">C. 6.25</button><button data-choice="D">D. 20</button></div>
+    <p class="quiz-feedback" hidden>均值 4，偏差平方和 \(9+1+1+9=20\)，\(s^2=20/(4-1)=20/3\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="D">
+    <p class="quiz-q">3. \(F_{0.95}(8,12)\) 用 \(F_{0.05}\) 表如何表示？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(1/F_{0.05}(8,12)\)</button><button data-choice="B">B. \(-F_{0.05}(8,12)\)</button><button data-choice="C">C. \(1/F_{0.05}(12,8)\) 再乘 2</button><button data-choice="D">D. \(1/F_{0.05}(12,8)\)</button></div>
+    <p class="quiz-feedback" hidden>\(F_{1-\alpha}(n_1,n_2)=1/F_\alpha(n_2,n_1)\)，自由度也要交换。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="A">
+    <p class="quiz-q">4. 总体方差未知、样本量较小且总体正态时，检验均值应优先用？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(t\) 统计量，自由度 \(n-1\)</button><button data-choice="B">B. \(z\) 统计量</button><button data-choice="C">C. 卡方统计量，自由度 \(n\)</button><button data-choice="D">D. \(F\) 统计量，自由度 \((n-1,n-1)\)</button></div>
+    <p class="quiz-feedback" hidden>\(\sigma\) 未知时用 \(S\) 代替 \(\sigma\)，统计量服从 \(t(n-1)\)。</p>
+  </div>
+</section>
+<div class="chapter-finish"><button class="btn primary" type="button" data-complete-chapter="6" aria-pressed="false">标记本章已学完</button><span class="finish-hint">学完一遍后再点，进度只保存在当前浏览器。</span></div>
+<nav class="chapter-nav" aria-label="章节导航"><a class="prev" href="chapter-5.html"><small>← 上一章</small><strong>大数定律与中心极限定理</strong></a><a class="next" href="chapter-7.html"><small>下一章 →</small><strong>参数估计</strong></a></nav>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="active" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

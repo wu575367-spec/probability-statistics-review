@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>假设检验 · 概率论与数理统计零基础精讲</title>
+<meta name="description" content="假设检验：数据能不能支持你的说法。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:title" content="假设检验 · 概率论与数理统计零基础精讲">
+<meta property="og:description" content="假设检验：数据能不能支持你的说法。零基础先修、考点地图、公式、例题、易错点与即时自测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wu575367-spec.github.io/probability-statistics-review/">
+<meta property="og:image" content="https://wu575367-spec.github.io/probability-statistics-review/assets/og-cover.png">
+<meta name="theme-color" content="#173b55">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="chapter-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="概率论与数理统计零基础通关站首页"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-text"><strong>概率论与数理统计</strong><small>零基础 · 期末通关站</small></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link " href="index.html">首页</a><a class="nav-link active " href="index.html#chapters">九章精讲</a><a class="nav-link " href="formulas.html">公式表</a><a class="nav-link " href="plan.html">72h 计划</a><a class="nav-link " href="glossary.html">术语表</a><a class="nav-link " href="lecture.html">原讲义</a><a class="nav-link nav-cta" href="practice.html">互动练习</a></nav></div></header>
+<main id="main" class="page">
+<section class="chapter-hero">
+  <div class="eyebrow">CHAPTER 08 · 原讲义 P76–P85</div>
+  <h1>假设检验</h1>
+  <p class="chapter-sub">数据能不能支持你的说法</p>
+  <p class="lead">假设检验和区间估计是“同一枚硬币的两面”：区间估计问“参数在哪”，检验问“参数是不是某个值”。新学的只有两件事：拒绝域朝哪边、结论怎么说。</p>
+  <div class="goal-grid">
+    <div><span>学完你会</span><p>说清 \(H_0,H_1\)、两类错误和 \(p\) 值</p></div>
+    <div><span>学完你会</span><p>写出假设检验的五步法</p></div>
+    <div><span>学完你会</span><p>根据题目选 \(z,t,\chi^2,F\) 统计量</p></div>
+    <div><span>学完你会</span><p>写出规范结论：拒绝或不能拒绝，不说“接受”</p></div>
+  </div>
+</section>
+
+<section class="content-card">
+  <h2>本章考点地图</h2>
+  <div class="map-list">
+    <div class="map-row"><span class="stars">★★★</span><strong>检验思想、两类错误</strong><span>概念必考，措辞要严谨</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>单正态均值检验</strong><span>\(\sigma\) 已知 \(z\)，未知 \(t\)；分清单双侧</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>单正态方差检验</strong><span>\(\chi^2\)，拒绝域方向</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>双样本均值差、方差比</strong><span>合并方差 \(t\)；双侧 \(F\) 有两个临界值</span></div>
+    <div class="map-row"><span class="stars">★★</span><strong>比例检验与拟合优度</strong><span>分母用 \(p_0\)；拟合优度自由度 \(k-1-r\)</span></div>
+    <div class="map-row"><span class="stars">★★★</span><strong>\(p\) 值与结论表述</strong><span>双侧乘 2；不拒绝 ≠ 接受</span></div>
+  </div>
+</section>
+
+<section class="content-card scaffold-card">
+  <span class="card-kicker">零基础先修 · 假设检验到底在干什么</span>
+  <h2>“反证法 + 概率”</h2>
+  <p>先假定 \(H_0\) 成立，然后看：如果 \(H_0\) 成立，手上这组数据（或更极端的数据）出现的概率有多大？如果这个概率小到不合理（小于 \(\alpha\)），就认为“\(H_0\) 成立”这个前提站不住，从而拒绝 \(H_0\)；否则没有足够证据拒绝。</p>
+  <p>依据叫小概率原理：概率很小的事件在一次试验中几乎不会发生。注意它是概率意义下的反证，不是逻辑证明——所以结论只能是“拒绝”或“不能拒绝”，永远不能说“证明 \(H_0\) 正确”。</p>
+</section>
+
+<section class="lesson-section" id="s8-1">
+  <div class="section-head"><span class="section-no">8.1</span><h2>两类错误、五步法与拒绝域方向</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>真实情况</th><th>拒绝 \(H_0\)</th><th>不拒绝 \(H_0\)</th></tr></thead><tbody>
+    <tr><td>\(H_0\) 为真</td><td>第一类错误（弃真），概率 \(\alpha\)</td><td>正确</td></tr>
+    <tr><td>\(H_0\) 为假</td><td>正确（检验功效）</td><td>第二类错误（取伪），概率 \(\beta\)</td></tr>
+  </tbody></table></div>
+  <p>样本量固定时，\(\alpha\) 减小会导致 \(\beta\) 增大，二者不能同时减小；唯一同时改善的办法是增大样本量。检验的功效是 \(1-\beta\)，即正确拒绝错误 \(H_0\) 的概率。</p>
+  <div class="callout key"><strong>五步法（大题照这个格式写）</strong>
+    <ol><li>建立假设 \(H_0,H_1\)，并说明双侧还是单侧。原则：把“想否定的、或需要保护的”放 \(H_0\)（如“合格”“无差异”）。</li>
+    <li>选统计量并定分布：\(\sigma\) 已知用 \(z\)，未知用 \(t\)，方差用 \(\chi^2\)，方差比用 \(F\)。写明“当 \(H_0\) 成立时，统计量服从……”。</li>
+    <li>定拒绝域：由 \(H_1\) 的符号决定尾巴在哪边。</li>
+    <li>计算统计量的值，与临界值比较，判断是否落入拒绝域。</li>
+    <li>下结论：用规范措辞，写清显著性水平和实际含义。</li></ol>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>\(H_1\) 的形式</th><th>拒绝域（以均值 \(z\) 检验为例）</th><th>直觉</th></tr></thead><tbody>
+    <tr><td>\(\mu\ne\mu_0\)</td><td>\(|z|\ge z_{\alpha/2}\)</td><td>偏大偏小都算异常，两侧各 \(\alpha/2\)</td></tr>
+    <tr><td>\(\mu>\mu_0\)</td><td>\(z\ge z_\alpha\)</td><td>只有“明显偏大”才能推翻 \(H_0\)</td></tr>
+    <tr><td>\(\mu&lt;\mu_0\)</td><td>\(z\le -z_\alpha\)</td><td>只有“明显偏小”才能推翻 \(H_0\)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="lesson-section" id="s8-2">
+  <div class="section-head"><span class="section-no">8.2</span><h2>单正态总体的三类检验</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>检验对象</th><th>统计量（\(H_0\) 成立时）</th><th>双侧拒绝域</th><th>单侧提示</th></tr></thead><tbody>
+    <tr><td>均值 \(\mu\)，\(\sigma\) 已知</td><td>\(Z=\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\)</td><td>\(|z|\ge z_{\alpha/2}\)</td><td>右侧 \(z\ge z_\alpha\)，左侧 \(z\le-z_\alpha\)</td></tr>
+    <tr><td>均值 \(\mu\)，\(\sigma\) 未知</td><td>\(T=\dfrac{\bar X-\mu_0}{S/\sqrt n}\sim t(n-1)\)</td><td>\(|t|\ge t_{\alpha/2}(n-1)\)</td><td>方向同上，换成 \(t\) 临界值</td></tr>
+    <tr><td>方差 \(\sigma^2\)</td><td>\(\chi^2=\dfrac{(n-1)S^2}{\sigma_0^2}\sim\chi^2(n-1)\)</td><td>\(\chi^2\ge\chi^2_{\alpha/2}\) 或 \(\chi^2\le\chi^2_{1-\alpha/2}\)</td><td>右侧 \(\chi^2\ge\chi^2_\alpha\)；左侧 \(\chi^2\le\chi^2_{1-\alpha}\)</td></tr>
+  </tbody></table></div>
+  <p><strong>比例的大样本检验：</strong>\(H_0:p=p_0\)，统计量</p>
+  \[
+  z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\approx N(0,1).
+  \]
+  <p>分母一定用假设值 \(p_0\)，因为是在“\(H_0\) 成立”的前提下构造统计量。区间估计用 \(\hat p\)，检验用 \(p_0\)，这两个不要混。</p>
+</section>
+
+<section class="lesson-section" id="s8-3">
+  <div class="section-head"><span class="section-no">8.3</span><h2>双样本检验与拟合优度检验</h2></div>
+  <p><strong>两正态均值差，方差未知但相等：</strong></p>
+  \[
+  T=\frac{\bar X_1-\bar X_2-(\mu_1-\mu_2)}{S_p\sqrt{1/n_1+1/n_2}}\sim t(n_1+n_2-2),
+  \]
+  \[
+  S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}.
+  \]
+  <p><strong>两正态方差比：</strong>检验 \(H_0:\sigma_1^2=\sigma_2^2\)，统计量 \(F=S_1^2/S_2^2\sim F(n_1-1,n_2-1)\)。双侧拒绝域为 \(F\ge F_{\alpha/2}(n_1-1,n_2-1)\) 或 \(F\le F_{1-\alpha/2}(n_1-1,n_2-1)\)。左临界值用倒数翻转：\(F_{1-\alpha/2}(n_1-1,n_2-1)=1/F_{\alpha/2}(n_2-1,n_1-1)\)。</p>
+  <div class="callout key"><strong>拟合优度检验（\(\chi^2\) 检验）</strong><p>设总体可能取 \(k\) 个类别，记第 \(i\) 类观测频数为 \(O_i\)，理论频数为 \(E_i=n\pi_i\)（若估计了 \(r\) 个参数，则用估计值算 \(E_i\)）。</p>
+    \[
+    \chi^2=\sum_{i=1}^k\frac{(O_i-E_i)^2}{E_i}\sim\chi^2(k-1-r)\quad(H_0\text{ 成立时}).
+    \]
+    <p>拒绝域：\(\chi^2\ge\chi^2_\alpha(k-1-r)\)（右侧单尾）。没有估计参数时 \(r=0\)，自由度 \(k-1\)。</p></div>
+  <p><strong>独立性检验（列联表）：</strong>\(H_0\)：两个因素独立。理论频数 \(E_{ij}=\frac{\text{第 }i\text{ 行和}\times\text{第 }j\text{ 列和}}{n}\)，统计量 \(\chi^2=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\)，自由度 \((r-1)(c-1)\)，右侧拒绝。</p>
+</section>
+
+<section class="lesson-section" id="s8-4">
+  <div class="section-head"><span class="section-no">8.4</span><h2>\(p\) 值与结论的规范表述</h2></div>
+  <p><strong>\(p\) 值</strong>是在“\(H_0\) 成立”的前提下，出现当前统计量值及更极端值的概率。它越小，越不利于 \(H_0\)。</p>
+  <p>判定规则：\(p\le\alpha\) 拒绝 \(H_0\)；\(p>\alpha\) 不拒绝 \(H_0\)。双侧检验的 \(p\) 值要乘 2，单侧不乘。</p>
+  <div class="callout warn"><strong>规范说法（照抄不出错）</strong>
+    <ul>
+      <li>拒绝 \(H_0\)：“在显著性水平 \(\alpha\) 下，拒绝 \(H_0\)，认为……（写 \(H_1\) 的实际含义）。”</li>
+      <li>不拒绝 \(H_0\)：“在显著性水平 \(\alpha\) 下，不能拒绝 \(H_0\)，即没有充分证据认为……”。</li>
+      <li>禁止：“接受 \(H_0\)”“\(H_0\) 正确”“证明了两者无差异”。</li>
+    </ul>
+    <p>一句话：检验只能“证伪”，不能“证实”；没找到证据 ≠ 证据不存在。</p>
+  </div>
+</section>
+
+<section class="content-card examples-card">
+  <span class="card-kicker">典型例题 · 先自己做，再看步骤</span>
+  <h2>例题精讲</h2>
+  <details class="example"><summary><span>例 8-1 \(z\) 检验（双侧，\(\sigma\) 已知）</span><span class="tag">双侧 · 必考</span></summary>
+    <div class="example-body"><p class="prompt">某零件长度服从正态分布，标准差长期稳定为 \(\sigma=0.2\) cm，标准长度 \(\mu_0=10\) cm。现抽 25 件，测得 \(\bar x=10.12\) cm。在 \(\alpha=0.05\) 下检验长度是否发生了显著变化。</p>
+    <p class="hint"><strong>先想：</strong>“是否变化”没有方向，是双侧。\(\sigma\) 已知，用 \(z\) 统计量。</p>
+    <ol><li>\(H_0:\mu=10,\ H_1:\mu\ne10\)。</li><li>\(Z=\frac{\bar X-10}{0.2/\sqrt{25}}\sim N(0,1)\)。拒绝域 \(|z|\ge1.96\)。</li><li>\(z=\frac{10.12-10}{0.04}=3.0\)。</li><li>\(|3.0|>1.96\)，拒绝 \(H_0\)。</li></ol>
+    <p class="answer"><strong>结论：</strong>在 \(\alpha=0.05\) 下，认为零件平均长度与标准值有显著差异。</p></div>
+  </details>
+  <details class="example"><summary><span>例 8-2 \(t\) 检验（左侧，\(\sigma\) 未知）</span><span class="tag">最常考</span></summary>
+    <div class="example-body"><p class="prompt">某厂声称其产品抗压强度均值不低于 50 MPa。现随机抽 9 件，测得 \(\bar x=48.5,\ s=1.8\)。设强度近似正态，在 \(\alpha=0.05\) 下检验厂方说法是否可信。</p>
+    <p class="hint"><strong>先想：</strong>要检验“不低于 50”，把厂方说法放 \(H_0:\mu\ge50\)，备择 \(H_1:\mu&lt;50\)，拒绝域在左尾。</p>
+    <ol><li>\(H_0:\mu\ge50,\ H_1:\mu&lt;50\)。</li><li>\(T=\frac{\bar X-50}{S/\sqrt9}\sim t(8)\)。查表 \(t_{0.05}(8)=1.86\)，拒绝域 \(t\le-1.86\)。</li><li>\(t=\frac{48.5-50}{1.8/3}=-2.5\)。</li><li>\(-2.5&lt;-1.86\)，落入拒绝域。</li></ol>
+    <p class="answer"><strong>结论：</strong>拒绝 \(H_0\)，认为该产品的平均抗压强度显著低于 50 MPa，厂方说法不可信。</p></div>
+  </details>
+  <details class="example"><summary><span>例 8-3 单正态方差的 \(\chi^2\) 检验</span><span class="tag">右侧检验</span></summary>
+    <div class="example-body"><p class="prompt">某金属丝直径服从正态分布，要求标准差不超过 0.05 mm。抽 10 根，测得 \(s=0.06\) mm。在 \(\alpha=0.05\) 下检验该批产品标准差是否超标。</p>
+    <p class="hint"><strong>先想：</strong>要检验“是否超标”，把合格线放 \(H_0:\sigma\le0.05\)，备择 \(H_1:\sigma>0.05\)，右侧拒绝。</p>
+    <ol><li>\(H_0:\sigma\le0.05,\ H_1:\sigma>0.05\)。</li><li>\(\chi^2=\frac{(n-1)s^2}{\sigma_0^2}=\frac{9\times0.06^2}{0.05^2}=\frac{9\times0.0036}{0.0025}=12.96\)。</li><li>自由度 9，临界值 \(\chi^2_{0.05}(9)=16.919\)，拒绝域 \(\chi^2\ge16.919\)。</li><li>\(12.96&lt;16.919\)，未落入拒绝域。</li></ol>
+    <p class="answer"><strong>结论：</strong>在 \(\alpha=0.05\) 下不能拒绝 \(H_0\)，没有充分证据认为标准差超标。不能说“标准差合格”。</p></div>
+  </details>
+  <details class="example"><summary><span>例 8-4 两个方差比的 \(F\) 检验（双侧）</span><span class="tag">双侧临界值</span></summary>
+    <div class="example-body"><p class="prompt">两台机床加工同种零件，直径分别服从 \(N(\mu_1,\sigma_1^2),N(\mu_2,\sigma_2^2)\)。各抽 \(n_1=10,n_2=8\) 件，样本方差 \(s_1^2=0.0025,s_2^2=0.0016\)。在 \(\alpha=0.05\) 下检验两机床的加工精度（方差）有无显著差异。</p>
+    <p class="hint"><strong>先想：</strong>\(H_0:\sigma_1^2=\sigma_2^2\)，\(H_1:\sigma_1^2\ne\sigma_2^2\)。统计量 \(F=s_1^2/s_2^2\sim F(9,7)\)。</p>
+    <ol><li>\(F=\frac{0.0025}{0.0016}=1.5625\)。</li><li>查表：\(F_{0.025}(9,7)=4.823\)；左临界 \(F_{0.975}(9,7)=1/F_{0.025}(7,9)\approx0.238\)。</li><li>拒绝域 \(F\ge4.823\) 或 \(F\le0.238\)。1.5625 在中间，未落入拒绝域。</li></ol>
+    <p class="answer"><strong>结论：</strong>不能拒绝 \(H_0\)，尚不能认为两台机床的加工精度有显著差异。</p></div>
+  </details>
+  <details class="example"><summary><span>例 8-5 两样本均值差的 \(t\) 检验（合并方差）</span><span class="tag">双样本 · 合并方差</span></summary>
+    <div class="example-body"><p class="prompt">两种工艺生产的零件强度均近似正态，方差相同但未知。工艺 A 抽 8 件，\(\bar x_1=85,\ s_1=4\)；工艺 B 抽 10 件，\(\bar x_2=82,\ s_2=5\)。在 \(\alpha=0.05\) 下检验两种工艺的强度均值是否有显著差异。</p>
+    <p class="hint"><strong>先想：</strong>\(H_0:\mu_1=\mu_2\)，双侧；用合并方差和自由度 \(8+10-2=16\)。</p>
+    <ol><li>\(S_p^2=\frac{7\times16+9\times25}{16}=21.0625,\ S_p\approx4.589\)。</li><li>标准误：\(S_p\sqrt{1/8+1/10}\approx2.177\)，\(t=\frac{85-82}{2.177}\approx1.378\)。</li><li>\(t_{0.025}(16)=2.120\)，拒绝域 \(|t|\ge2.120\)。</li><li>\(|1.378|&lt;2.120\)，未落入拒绝域。</li></ol>
+    <p class="answer"><strong>结论：</strong>不能拒绝 \(H_0\)，尚不能认为两种工艺的强度均值有显著差异（\(\alpha=0.05\)）。</p></div>
+  </details>
+  <details class="example"><summary><span>例 8-6 比例的 \(z\) 检验</span><span class="tag">大样本</span></summary>
+    <div class="example-body"><p class="prompt">某校声称学生近视率不超过 30%。随机调查 500 人，发现 170 人近视。在 \(\alpha=0.05\) 下检验该校说法。</p>
+    <p class="hint"><strong>先想：</strong>\(\hat p=0.34\)。检验 \(H_0:p\le0.30\)，\(H_1:p>0.30\)，右侧；分母用 \(p_0=0.30\)。</p>
+    <ol><li>\(z=\frac{0.34-0.30}{\sqrt{0.30\times0.70/500}}=\frac{0.04}{0.02049}\approx1.952\)。</li><li>右侧临界值 \(z_{0.05}=1.645\)，拒绝域 \(z\ge1.645\)。</li><li>\(1.952>1.645\)，落入拒绝域。</li></ol>
+    <p class="answer"><strong>结论：</strong>拒绝 \(H_0\)，认为近视率显著超过 30%。</p></div>
+  </details>
+  <details class="example"><summary><span>例 8-7 拟合优度检验：骰子均匀吗？</span><span class="tag">\(\chi^2\) 拟合优度</span></summary>
+    <div class="example-body"><p class="prompt">掷骰子 120 次，各点数出现次数为：1 点 18 次、2 点 22 次、3 点 19 次、4 点 20 次、5 点 21 次、6 点 20 次。在 \(\alpha=0.05\) 下检验骰子是否均匀。</p>
+    <p class="hint"><strong>先想：</strong>均匀时每点理论频数 \(E_i=120/6=20\)，没有估计参数，自由度 \(k-1=5\)。</p>
+    <ol><li>\(H_0\)：六个点数等可能；\(H_1\)：各概率不全相等。</li><li>\(\chi^2=\frac{(18-20)^2+(22-20)^2+(19-20)^2+(20-20)^2+(21-20)^2+(20-20)^2}{20}=\frac{4+4+1+0+1+0}{20}=0.5\)。</li><li>临界值 \(\chi^2_{0.05}(5)=11.07\)，拒绝域 \(\chi^2\ge11.07\)。</li><li>\(0.5&lt;11.07\)，未落入拒绝域。</li></ol>
+    <p class="answer"><strong>结论：</strong>不能拒绝 \(H_0\)，没有充分证据认为骰子不均匀。</p></div>
+  </details>
+  <details class="example"><summary><span>例 8-8 由统计量求 \(p\) 值并下结论</span><span class="tag">\(p\) 值</span></summary>
+    <div class="example-body"><p class="prompt">某双侧 \(z\) 检验算得 \(z=2.4\)。（1）求 \(p\) 值；（2）在 \(\alpha=0.05\) 与 \(\alpha=0.01\) 下分别下结论。</p>
+    <p class="hint"><strong>先想：</strong>双侧 \(p\) 值 \(=2P(Z\ge|z|)\)；单侧不乘 2。</p>
+    <ol><li>\(p=2[1-\Phi(2.4)]\approx2\times0.0082=0.0164\)。</li><li>\(0.0164&lt;0.05\)，在 0.05 水平拒绝 \(H_0\)；\(0.0164>0.01\)，在 0.01 水平不能拒绝 \(H_0\)。</li></ol>
+    <p class="answer"><strong>答案：</strong>\(p\approx0.0164\)；0.05 水平显著，0.01 水平不显著。同一个统计量，在不同显著性水平下结论可能不同。</p></div>
+  </details>
+</section>
+
+<section class="content-card pitfalls-card">
+  <span class="card-kicker">易错诊所</span>
+  <h2>本章易错点</h2>
+  <div class="pitfall"><h3>1. 拒绝域方向与单双侧</h3><p><span class="wrong">错：</span>题目问“是否显著高于”，却用双侧临界值 \(z_{\alpha/2}\)。</p><p><span class="why">为什么错：</span>“高于”是单侧，尾巴只在右边，临界值应为 \(z_\alpha\)；用双侧会使拒绝域变窄。</p><p><span class="right">正确做法：</span>先由 \(H_1\) 的符号定方向：\(>\) 右尾，\(&lt;\) 左尾，\(\ne\) 双尾。双侧用 \(\alpha/2\)，单侧用 \(\alpha\)。</p></div>
+  <div class="pitfall"><h3>2. 把“不拒绝”说成“接受”或“证明无差异”</h3><p><span class="wrong">错：</span>结论写“接受 \(H_0\)，两种工艺无差异”。</p><p><span class="why">为什么错：</span>样本量不足、方差大时，“没发现差异”可能只是“没检测出来”。</p><p><span class="right">正确做法：</span>写“不能拒绝 \(H_0\)，尚不能认为有显著差异”。检验只能证伪，不能证实。</p></div>
+  <div class="pitfall"><h3>3. 两类错误与 \(\alpha,\beta\) 混淆</h3><p><span class="wrong">错：</span>把第一类错误理解成“\(H_0\) 假却被接受”；或认为 \(\alpha\) 越小越好。</p><p><span class="why">为什么错：</span>第一类是弃真（\(H_0\) 真却被拒绝）；第二类是取伪（\(H_0\) 假却不拒绝）。\(\alpha\) 减小会使 \(\beta\) 增大。</p><p><span class="right">正确做法：</span>用表格记：“真→拒（错Ⅰ），假→不拒（错Ⅱ）”。增大样本量可同时减小两类错误。</p></div>
+  <div class="pitfall"><h3>4. 方差检验统计量与自由度写错</h3><p><span class="wrong">错：</span>写 \(\chi^2=\frac{nS^2}{\sigma_0^2}\)，自由度 \(n\)。</p><p><span class="why">为什么错：</span>与第 6 章同理，应为 \(\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2(n-1)\)，系数与自由度要同时改。</p><p><span class="right">正确做法：</span>写完后检查：系数是 \(n-1\)，自由度也是 \(n-1\)。</p></div>
+  <div class="pitfall"><h3>5. 拟合优度的自由度忘记减参数个数</h3><p><span class="wrong">错：</span>六个类别就写自由度 6，或只写 \(k-1\) 却忘了估计参数。</p><p><span class="why">为什么错：</span>自由度 \(=k-1-r\)，\(r\) 是用样本估计的参数个数。例如检验泊松分布并用样本均值估计了 \(\lambda\)，则 \(r=1\)。</p><p><span class="right">正确做法：</span>数一数“题目让我估了几个参数”，逐个减掉。</p></div>
+  <div class="pitfall"><h3>6. 比例检验的分母用 \(\hat p\)</h3><p><span class="wrong">错：</span>写 \(z=\frac{\hat p-p_0}{\sqrt{\hat p(1-\hat p)/n}}\)。</p><p><span class="why">为什么错：</span>检验要在 \(H_0\) 成立的前提下构造统计量，此时真实比例是 \(p_0\)，方差应为 \(p_0(1-p_0)/n\)。</p><p><span class="right">正确做法：</span>检验用 \(p_0\)，区间估计用 \(\hat p\)。这两件事要分开记。</p></div>
+</section>
+
+<section class="content-card formula-card">
+  <span class="card-kicker">公式速记</span>
+  <h2>本章必背公式</h2>
+  <div class="formula-list">
+    <div><span>两类错误</span>\[P(\text{拒}\mid H_0\text{真})=\alpha,\qquad P(\text{不拒}\mid H_0\text{假})=\beta\]</div>
+    <div><span>均值（\(\sigma\) 已知）</span>\[z=\frac{\bar x-\mu_0}{\sigma/\sqrt n},\quad \text{双侧拒绝域 }|z|\ge z_{\alpha/2}\]</div>
+    <div><span>均值（\(\sigma\) 未知）</span>\[t=\frac{\bar x-\mu_0}{s/\sqrt n}\sim t(n-1)\]</div>
+    <div><span>方差</span>\[\chi^2=\frac{(n-1)s^2}{\sigma_0^2}\sim\chi^2(n-1)\]</div>
+    <div><span>两方差比</span>\[F=\frac{s_1^2}{s_2^2}\sim F(n_1-1,n_2-1)\]</div>
+    <div><span>两均值差（等方差）</span>\[t=\frac{\bar x_1-\bar x_2}{S_p\sqrt{1/n_1+1/n_2}}\sim t(n_1+n_2-2)\]</div>
+    <div><span>比例检验</span>\[z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\]</div>
+    <div><span>拟合优度与独立性</span>\[\chi^2=\sum\frac{(O_i-E_i)^2}{E_i}\sim\chi^2(k-1-r),\qquad \chi^2=\sum\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\sim\chi^2((r-1)(c-1))\]</div>
+  </div>
+</section>
+
+<section class="content-card quiz-card">
+  <span class="card-kicker">30 秒自测</span>
+  <h2>本章小测</h2>
+  <div class="quiz" data-quiz data-answer="B">
+    <p class="quiz-q">1. 显著性水平 \(\alpha=0.05\) 的含义是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(H_0\) 为假的概率是 0.05</button><button data-choice="B">B. \(H_0\) 为真时错误拒绝它的概率不超过 0.05</button><button data-choice="C">C. \(H_0\) 为假时错误不拒绝它的概率是 0.05</button><button data-choice="D">D. 数据落在拒绝域的概率是 0.05，无论 \(H_0\) 真假</button></div>
+    <p class="quiz-feedback" hidden>\(\alpha\) 是第一类错误（弃真）的概率上界：\(P(\text{拒绝}H_0\mid H_0\text{为真})=\alpha\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="C">
+    <p class="quiz-q">2. 双侧 \(t\) 检验算得 \(t=2.0\)，自由度 15。已知 \(t_{0.025}(15)=2.131\)，则？</p>
+    <div class="quiz-options"><button data-choice="A">A. 拒绝 \(H_0\)，因为 \(2.0>1.96\)</button><button data-choice="B">B. 拒绝 \(H_0\)，因为 \(2.0>2.131\)</button><button data-choice="C">C. 不能拒绝 \(H_0\)，因为 \(2.0&lt;2.131\)</button><button data-choice="D">D. 证明 \(H_0\) 正确</button></div>
+    <p class="quiz-feedback" hidden>双侧拒绝域是 \(|t|\ge2.131\)。2.0 未落入，只能说不拒绝，不能说证明 \(H_0\) 正确。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="D">
+    <p class="quiz-q">3. 检验 \(H_0:p=0.3\) 时，比例检验统计量的分母是？</p>
+    <div class="quiz-options"><button data-choice="A">A. \(\sqrt{\hat p(1-\hat p)/n}\)</button><button data-choice="B">B. \(\sqrt{p_0(1-p_0)}\)</button><button data-choice="C">C. \(p_0(1-p_0)/n\)</button><button data-choice="D">D. \(\sqrt{p_0(1-p_0)/n}\)</button></div>
+    <p class="quiz-feedback" hidden>在 \(H_0\) 成立的前提下，真实比例是 \(p_0=0.3\)，所以分母用 \(\sqrt{p_0(1-p_0)/n}\)。</p>
+  </div>
+  <div class="quiz" data-quiz data-answer="A">
+    <p class="quiz-q">4. 用卡方拟合优度检验判断数据是否服从泊松分布，已用样本均值估计了 \(\lambda\)。若类别数为 6，自由度是？</p>
+    <div class="quiz-options"><button data-choice="A">A. 4</button><button data-choice="B">B. 5</button><button data-choice="C">C. 6</button><button data-choice="D">D. 3</button></div>
+    <p class="quiz-feedback" hidden>自由度 \(=k-1-r=6-1-1=4\)。</p>
+  </div>
+</section>
+<div class="chapter-finish"><button class="btn primary" type="button" data-complete-chapter="8" aria-pressed="false">标记本章已学完</button><span class="finish-hint">学完一遍后再点，进度只保存在当前浏览器。</span></div>
+<nav class="chapter-nav" aria-label="章节导航"><a class="prev" href="chapter-7.html"><small>← 上一章</small><strong>参数估计</strong></a><a class="next" href="chapter-9.html"><small>下一章 →</small><strong>方差分析与回归分析</strong></a></nav>
+</main>
+<footer class="site-footer"><p><strong>概率论与数理统计 · 零基础通关站</strong>　内容据用户提供的《概率论与数理统计讲义》（99 页）整理，例题与练习为学习用途自编。</p><p>分位数表中的数值为常用近似值，正式考试请以教材附表为准。｜<a href="assets/probability-lecture.pdf">下载原讲义 PDF</a>　<a href="basics.html">基础先修</a>　<a href="formulas.html">公式总表</a>　<a href="plan.html">72 小时计划</a></p></footer>
+<nav class="bottom-nav" aria-label="手机快捷导航"><a class="" href="index.html"><b aria-hidden="true">⌂</b>首页</a><a class="active" href="index.html#chapters"><b aria-hidden="true">Σ</b>精讲</a><a class="" href="formulas.html"><b aria-hidden="true">ƒ</b>公式</a><a class="" href="lecture.html"><b aria-hidden="true">▤</b>原讲义</a><a class="" href="practice.html"><b aria-hidden="true">✓</b>练习</a></nav>
+<script src="assets/vendor/katex/katex.min.js" defer></script>
+<script src="assets/vendor/katex/auto-render.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
